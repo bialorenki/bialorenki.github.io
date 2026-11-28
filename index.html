@@ -191,7 +191,7 @@
       background: radial-gradient(ellipse at 50% 60%, #262b36 0%, #12151b 75%);
       --poster-color: transparent;
     }
-    .models { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .models { list-style: none; display: flex; flex-direction: column; gap: 6px; max-height: 380px; overflow-y: auto; }
     .models li {
       padding: 10px 12px; border-radius: 6px; cursor: pointer;
       border: 1px solid var(--line); font-size: 13.5px;
@@ -370,7 +370,8 @@
       <div class="skill-group">
         <h3>Engines &amp; 3D</h3>
         <div class="chips">
-          <span>Unity</span><span>Unreal Engine</span><span>Blender</span><span>AI-assisted development</span>
+          <span>Unity</span><span>Unreal Engine</span><span class="strong">Blender</span><span>Substance Painter</span>
+          <span>Sculpting &amp; retopology</span><span>AI-assisted development</span>
         </div>
       </div>
 
@@ -424,6 +425,7 @@
           <ul>
             <li>Led the team: split the work, delegated tasks and kept the scope under control</li>
             <li>Created the full audio and sound design</li>
+            <li>Modeled the main characters and environment props in Blender</li>
             <li>Co-designed the core loop and implemented gameplay in Unity</li>
           </ul>
         </div>
@@ -573,10 +575,16 @@
   /* ===== MODELE 3D – pliki .glb w folderze models/ ===== */
   const MODELS = [
     // { title: "Nazwa modelu", note: "np. 12k tris · PBR", file: "models/nazwa.glb" },
-    { title: "Garbage Leg", note: "Junked · character model &amp; retopo · 32k tris",
+    { title: "Twisted Tree", note: "Sculpted in Blender · textured in Substance Painter",
+      file: "models/twisted-tree.glb" },
+    { title: "Garbage Leg", note: "Junked · character model &amp; retopo · concept art: Adam Słodczyk",
       file: "models/garbage-leg.glb" },
-    { title: "Scrappy Sally", note: "Junked · character model &amp; retopo · 35k tris · concept art: Adam Słodczyk",
+    { title: "Scrappy Sally", note: "Junked · character model &amp; retopo · concept art: Adam Słodczyk",
       file: "models/scrappy-sally.glb" },
+    { title: "Junkyard Shack", note: "Junked · environment prop", file: "models/junkyard-shack.glb" },
+    { title: "Camper", note: "Junked · environment prop", file: "models/camper.glb" },
+    { title: "Sally's Scrapyard Sign", note: "Junked · environment prop", file: "models/scrapyard-sign.glb" },
+    { title: "Belt Buckle", note: "Junked · relief prop", file: "models/belt-buckle.glb" },
   ];
 
   const modelsCard = document.getElementById("modelsCard");
