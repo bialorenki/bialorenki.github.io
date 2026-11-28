@@ -200,6 +200,16 @@
     .models li:hover { border-color: var(--muted); }
     .models li.active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
     .viewer-hint { margin-top: 8px; font-size: 12px; color: var(--muted); }
+    .stage { position: relative; min-width: 0; }
+    .topo-btn {
+      position: absolute; left: 12px; bottom: 12px;
+      font: 600 12.5px "IBM Plex Sans", sans-serif;
+      color: var(--text); background: rgba(15,17,21,.75);
+      border: 1px solid var(--line); border-radius: 99px;
+      padding: 7px 14px; cursor: pointer;
+    }
+    .topo-btn:hover { border-color: var(--accent); }
+    .topo-btn[aria-pressed="true"] { background: var(--accent); color: #111; border-color: var(--accent); }
 
     /* ===== KLAUZULA ===== */
     footer {
@@ -520,10 +530,13 @@
         <h3>3D models</h3>
         <p class="print-only">Interactive 3D viewer: <a href="https://bialorenki.github.io">bialorenki.github.io</a></p>
         <div class="viewer-wrap">
-          <model-viewer id="viewer" camera-controls auto-rotate auto-rotate-delay="0"
-            rotation-per-second="20deg" shadow-intensity="1" exposure="1"
-            environment-image="neutral" touch-action="pan-y" interaction-prompt="none"
-            alt="3D model made in Blender"></model-viewer>
+          <div class="stage">
+            <model-viewer id="viewer" camera-controls auto-rotate auto-rotate-delay="0"
+              rotation-per-second="20deg" shadow-intensity="1" exposure="1"
+              environment-image="neutral" touch-action="pan-y" interaction-prompt="none"
+              alt="3D model made in Blender"></model-viewer>
+            <button class="topo-btn" id="topoBtn" hidden>Show topology</button>
+          </div>
           <ul class="models" id="models"></ul>
         </div>
         <p class="viewer-hint">Drag to rotate · scroll to zoom</p>
@@ -577,10 +590,11 @@
     // { title: "Nazwa modelu", note: "np. 12k tris · PBR", file: "models/nazwa.glb" },
     { title: "Twisted Tree", note: "Sculpted in Blender · textured in Substance Painter",
       file: "models/twisted-tree.glb" },
+    // wire: wersja z widoczną topologią (szary materiał + krawędzie)
     { title: "Garbage Leg", note: "Junked · character model &amp; retopo · concept art: Adam Słodczyk",
-      file: "models/garbage-leg.glb" },
+      file: "models/garbage-leg.glb", wire: "models/garbage-leg-wire.glb" },
     { title: "Scrappy Sally", note: "Junked · character model &amp; retopo · concept art: Adam Słodczyk",
-      file: "models/scrappy-sally.glb" },  ];
+      file: "models/scrappy-sally.glb", wire: "models/scrappy-sally-wire.glb" },  ];
 
   const modelsCard = document.getElementById("modelsCard");
   if (!MODELS.length) {
@@ -600,10 +614,21 @@
       li.onclick = () => show(i);
       ul.appendChild(li);
     });
-    function show(i) {
-      viewer.src = MODELS[i].file;
-      [...ul.children].forEach((li, j) => li.classList.toggle("active", j === i));
+    const topoBtn = document.getElementById("topoBtn");
+    let currentModel = 0, topo = false;
+    function render() {
+      const m = MODELS[currentModel];
+      viewer.src = topo && m.wire ? m.wire : m.file;
+      topoBtn.hidden = !m.wire;
+      topoBtn.setAttribute("aria-pressed", topo && !!m.wire);
+      topoBtn.textContent = topo && m.wire ? "Show textures" : "Show topology";
     }
+    function show(i) {
+      currentModel = i;
+      [...ul.children].forEach((li, j) => li.classList.toggle("active", j === i));
+      render();
+    }
+    topoBtn.onclick = () => { topo = !topo; render(); };
     show(0);
     if (MODELS.length === 1) {
       ul.remove();
