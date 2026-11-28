@@ -184,6 +184,7 @@
     .models li:hover { border-left-color: var(--muted); }
     .models li.active { border-left-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
     .viewer-hint { margin-top: 8px; font-size: 12px; color: var(--muted); }
+    .cine { display: block; width: 100%; aspect-ratio: 16 / 9; margin-top: 14px; background: #000; border-radius: 2px; }
     .stage { position: relative; min-width: 0; }
     .topo-btn {
       position: absolute; left: 12px; bottom: 12px;
@@ -275,7 +276,7 @@
       .card p { font-size: 9.5px; margin-top: 3px; }
       .chips span { font-size: 9px; padding: 1px 5px; }
       .skill-group + .skill-group { margin-top: 8px; }
-      .print-btn, .clip, .player, .bg, .viewer-wrap, .viewer-hint { display: none !important; }
+      .print-btn, .clip, .player, .bg, .viewer-wrap, .viewer-hint, .cine, .no-print { display: none !important; }
       .print-only { display: block; }
       footer { font-size: 7.5px; padding: 6px 0 0; }
       .contact { font-size: 9.5px; min-width: 0; padding: 2px 0 2px 10px; }
@@ -473,7 +474,7 @@
     <h2>Activities</h2>
     <div class="cards">
 
-      <div class="card wide">
+      <div class="card wide no-print">
         <h3>My tracks</h3>
         <p class="print-only">Listen online: <a href="https://bialorenki.github.io">bialorenki.github.io</a></p>
 
@@ -520,6 +521,16 @@
           <ul class="models" id="models"></ul>
         </div>
         <p class="viewer-hint">Drag to rotate, scroll to zoom.</p>
+      </div>
+
+      <div class="card full">
+        <h3>Magic Stone</h3>
+        <p class="no-print">An Unreal Engine cinematic: a cave with an altar and a glowing rune stone.
+           I modeled the altar and the stone in Blender, textured them in Substance Painter
+           and set up lights and cameras in Sequencer.</p>
+        <p class="print-only">Unreal Engine cinematic, watch at <a href="https://bialorenki.github.io">bialorenki.github.io</a></p>
+        <video class="cine" src="media/magic-stone.mp4" poster="media/magic-stone-poster.jpg"
+               controls preload="none" playsinline></video>
       </div>
 
       <div class="card half">
