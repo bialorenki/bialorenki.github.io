@@ -193,6 +193,30 @@
       padding: 14px 20px;
     }
 
+    /* ===== TŁO WIDEO (ognisko) – plik media/campfire.mp4 ===== */
+    .bg {
+      position: fixed; inset: 0; z-index: -1;
+      opacity: 0; transition: opacity 1.5s ease;
+      pointer-events: none;
+    }
+    .bg video { width: 100%; height: 100%; object-fit: cover; opacity: .45; }
+    .bg::after {           /* przyciemnienie, żeby tekst był czytelny */
+      content: ""; position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 100%, transparent 0%, rgba(15,17,21,.55) 60%),
+        linear-gradient(to bottom, rgba(15,17,21,.75), rgba(15,17,21,.35) 60%, rgba(15,17,21,.6));
+    }
+    body.has-bg .bg { opacity: 1; }
+    body.has-bg .box,
+    body.has-bg .contact,
+    body.has-bg footer {
+      background: rgba(23, 26, 33, .72);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+    body.has-bg .card { background: rgba(29, 33, 42, .6); }
+    @media (prefers-reduced-motion: reduce) { .bg { display: none; } }
+
     .print-btn {
       position: fixed; right: 20px; bottom: 20px;
       background: var(--accent); color: #111;
@@ -241,7 +265,7 @@
       .card p { font-size: 9.5px; margin-top: 3px; }
       .chips span { font-size: 9px; padding: 1px 5px; }
       .skill-group + .skill-group { margin-top: 8px; }
-      .wave, .print-btn, .clip, .player { display: none !important; }
+      .wave, .print-btn, .clip, .player, .bg { display: none !important; }
       .print-only { display: block; }
       footer { font-size: 7.5px; }
       .box, .card, .entry { break-inside: avoid; }
@@ -249,6 +273,10 @@
   </style>
 </head>
 <body>
+<!-- Tło: zapętlone ognisko VFX z Unity. Brak pliku = zwykłe ciemne tło. -->
+<div class="bg" aria-hidden="true">
+  <video id="bgVideo" src="media/campfire.mp4" autoplay muted loop playsinline></video>
+</div>
 <main class="cv">
 
   <!-- ============ NAGŁÓWEK ============ -->
@@ -510,6 +538,14 @@
     if (v.error || v.networkState === 3) hide();
     v.addEventListener("error", hide);
   });
+
+  // Tło wideo: włącz efekt szkła dopiero, gdy film faktycznie się odtwarza
+  const bgVideo = document.getElementById("bgVideo");
+  const showBg = () => document.body.classList.add("has-bg");
+  if (bgVideo.readyState >= 3) showBg();
+  if (bgVideo.error || bgVideo.networkState === 3) bgVideo.closest(".bg").remove();
+  bgVideo.addEventListener("canplay", showBg);
+  bgVideo.addEventListener("error", () => bgVideo.closest(".bg").remove());
 
   // Odtwarzacz
   const audio = document.getElementById("audio");
