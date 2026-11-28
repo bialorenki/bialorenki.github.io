@@ -3,23 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jarosław Domagała – Game Producer</title>
+  <title>Jarosław Domagała, game producer</title>
   <meta name="description" content="CV of Jarosław Domagała – Game Producer with a background in audio, game design, 3D and product / UI-UX.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <style>
     /* ===== KOLORY – zmień --accent, żeby zmienić kolor przewodni ===== */
     :root {
-      --bg: #0f1115;
-      --panel: #171a21;
-      --panel-2: #1d212a;
-      --line: #2a2f3a;
-      --text: #e7e9ee;
-      --muted: #9aa1ae;
-      --accent: #f5a524;
-      --accent-soft: rgba(245, 165, 36, .12);
-      --radius: 10px;
+      --bg: #17130f;        /* sadza */
+      --panel: #211b16;     /* popiół */
+      --panel-2: #2a231c;
+      --line: #3b3128;
+      --text: #ede4d3;      /* kość */
+      --body: #d6ccba;
+      --muted: #a59a87;     /* kurz */
+      --accent: #d9ab3f;    /* ochra */
+      --accent-soft: rgba(217, 171, 63, .13);
+      --radius: 3px;
+      --serif: "Young Serif", Georgia, serif;
+      --sans: "Atkinson Hyperlegible", system-ui, sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -27,7 +30,7 @@
     body {
       background: var(--bg);
       color: var(--text);
-      font: 15px/1.55 "IBM Plex Sans", system-ui, sans-serif;
+      font: 15.5px/1.6 var(--sans);
       padding: 40px 16px 80px;
     }
     a { color: inherit; text-decoration: none; }
@@ -43,22 +46,15 @@
 
     .box {
       background: var(--panel);
-      border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 22px 24px;
+      padding: 24px 26px;
     }
 
     h2 {
-      font: 700 13px/1 "Space Grotesk", sans-serif;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: var(--accent);
+      font: 400 25px/1.1 var(--serif);
+      color: var(--text);
       margin-bottom: 18px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
     }
-    h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 
     /* ===== NAGŁÓWEK ===== */
     header {
@@ -68,55 +64,43 @@
       align-items: flex-end;
       gap: 24px;
       flex-wrap: wrap;
-      padding: 8px 0 20px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 4px;
+      padding: 12px 0 28px;
     }
     .role {
-      font: 700 clamp(38px, 7vw, 64px)/1 "Space Grotesk", sans-serif;
-      text-transform: uppercase;
-      letter-spacing: -.01em;
+      font: 400 clamp(46px, 9vw, 92px)/.95 var(--serif);
+      letter-spacing: -.02em;
+      color: var(--accent);
     }
-    .role span { color: var(--accent); }
     .name {
-      margin-top: 12px;
-      font: 500 20px/1.2 "Space Grotesk", sans-serif;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      color: var(--muted);
+      margin-top: 14px;
+      font: 700 21px/1.2 var(--sans);
+      color: var(--text);
     }
-    .tagline { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
-    .tagline span {
-      font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
-      color: var(--accent); background: var(--accent-soft);
-      padding: 4px 10px; border-radius: 99px;
-    }
-    .summary { margin-top: 14px; max-width: 560px; color: #cfd3db; }
-    .wave { display: block; margin-top: 16px; height: 22px; width: 220px; color: var(--accent); opacity: .7; }
+    .summary { margin-top: 10px; max-width: 34em; color: var(--body); }
 
     .contact {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 16px 20px;
+      padding: 4px 0 4px 20px;
+      border-left: 2px solid var(--accent);
       min-width: 280px;
-      font-size: 14px;
+      font-size: 14.5px;
     }
-    .contact li { list-style: none; display: flex; gap: 10px; padding: 3px 0; }
-    .contact b { color: var(--muted); font-weight: 500; width: 64px; flex: none; }
+    .contact li { list-style: none; display: flex; gap: 12px; padding: 2px 0; }
+    .contact b { color: var(--muted); font-weight: 400; width: 68px; flex: none; }
+    .contact a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+    .contact a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 
     /* ===== LEWA KOLUMNA ===== */
     .left { display: flex; flex-direction: column; gap: 16px; }
     .skill-group + .skill-group { margin-top: 16px; }
-    .skill-group h3 { font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+    .skill-group h3 { font-size: 14px; font-weight: 700; margin-bottom: 8px; color: var(--text); }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .chips span {
-      font-size: 12.5px;
+      font-size: 13px;
       background: var(--panel-2);
-      border: 1px solid var(--line);
-      padding: 3px 9px; border-radius: 6px;
+      padding: 2px 8px; border-radius: 2px;
+      color: var(--body);
     }
-    .chips span.strong { border-color: var(--accent); color: var(--accent); }
+    .chips span.strong { color: var(--accent); background: var(--accent-soft); }
     .chips span.basic { color: var(--muted); }
 
     .lang li { list-style: none; display: flex; justify-content: space-between; padding: 4px 0; }
@@ -129,96 +113,94 @@
     .entry + .entry { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line); }
     .entry-body { flex: 1; min-width: 0; }
     .entry-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .entry h3 { font: 700 17px/1.3 "Space Grotesk", sans-serif; }
+    .entry h3 { font: 400 20px/1.25 var(--serif); color: var(--text); }
     .entry .meta { color: var(--muted); font-size: 13px; white-space: nowrap; }
-    .entry .sub { color: var(--accent); font-size: 13.5px; font-weight: 500; margin: 2px 0 6px; }
-    .entry .desc { color: var(--muted); font-size: 14px; margin-bottom: 6px; }
-    .entry ul { padding-left: 18px; color: #cfd3db; }
+    .entry .sub { color: var(--accent); font-size: 14px; margin: 3px 0 6px; }
+    .entry .desc { color: var(--muted); font-size: 14.5px; font-style: italic; margin-bottom: 6px; max-width: 60ch; }
+    .entry ul { padding-left: 18px; color: var(--body); max-width: 64ch; }
     .entry li { margin: 3px 0; }
     .entry li::marker { color: var(--accent); }
 
     /* klip z gry – plik w folderze media/; jeśli go nie ma, ramka sama się ukryje */
     .clip {
       flex: none; width: 200px; align-self: flex-start;
-      aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden;
-      background: var(--panel-2); border: 1px solid var(--line);
+      aspect-ratio: 16 / 9; border-radius: 2px; overflow: hidden;
+      background: var(--panel-2);
     }
     .clip video, .clip img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     /* ===== ACTIVITIES ===== */
     .activities { grid-column: 1 / -1; }
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .cards { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px 28px; }
+    .cards > .card { grid-column: span 2; }
     .card {
-      background: var(--panel-2);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 16px;
+      border-top: 1px solid var(--line);
+      padding: 14px 4px 6px;
     }
-    .card.wide { grid-column: span 2; }
-    .card h3 { font: 700 15px/1.3 "Space Grotesk", sans-serif; margin-bottom: 4px; }
-    .card .meta { color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
-    .card p { color: #cfd3db; font-size: 14px; margin-top: 8px; }
+    .cards > .card.wide { grid-column: span 4; grid-row: span 2; }
+    .cards > .card.half { grid-column: span 3; }
+    .card h3 { font: 400 18px/1.25 var(--serif); color: var(--text); margin-bottom: 2px; }
+    .card .meta { color: var(--muted); font-size: 13.5px; }
+    .card p { color: var(--body); font-size: 14.5px; margin-top: 6px; }
 
     /* ===== ODTWARZACZ MUZYKI ===== */
     .player { margin-top: 12px; }
     .now { display: flex; align-items: center; gap: 12px; }
     .play {
       width: 42px; height: 42px; flex: none; border-radius: 50%;
-      border: 0; background: var(--accent); color: #111; cursor: pointer;
+      border: 0; background: var(--accent); color: var(--bg); cursor: pointer;
       display: grid; place-items: center;
     }
     .play svg { width: 16px; height: 16px; }
     .now-info { flex: 1; min-width: 0; }
-    .now-title { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .bar { margin-top: 6px; height: 4px; background: var(--line); border-radius: 2px; cursor: pointer; }
-    .bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 2px; }
+    .now-title { font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bar { margin-top: 8px; height: 3px; background: var(--line); cursor: pointer; }
+    .bar i { display: block; height: 100%; width: 0; background: var(--accent); }
     .time { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
     .tracks { list-style: none; margin-top: 12px; }
     .tracks li {
       display: flex; justify-content: space-between; gap: 12px;
-      padding: 7px 10px; border-radius: 6px; cursor: pointer; font-size: 13.5px;
+      padding: 6px 10px; border-radius: 2px; cursor: pointer; font-size: 14px;
     }
-    .tracks li:hover { background: var(--panel); }
+    .tracks li:hover { background: var(--panel-2); }
     .tracks li.active { color: var(--accent); background: var(--accent-soft); }
     .tracks li span:last-child { color: var(--muted); font-size: 12px; }
     .print-only { display: none; }
 
     /* ===== MODELE 3D ===== */
-    .card.full { grid-column: 1 / -1; }
+    .cards > .card.full { grid-column: 1 / -1; }
     .viewer-wrap { display: grid; grid-template-columns: 1fr 220px; gap: 14px; margin-top: 12px; }
     model-viewer {
-      width: 100%; height: 380px; border-radius: 8px;
-      background: radial-gradient(ellipse at 50% 60%, #262b36 0%, #12151b 75%);
+      width: 100%; height: 420px; border-radius: 2px;
+      background: radial-gradient(ellipse at 50% 65%, #3a2f24 0%, #17130f 72%);
       --poster-color: transparent;
     }
-    .models { list-style: none; display: flex; flex-direction: column; gap: 6px; max-height: 380px; overflow-y: auto; }
+    .models { list-style: none; display: flex; flex-direction: column; gap: 6px; max-height: 420px; overflow-y: auto; }
     .models li {
-      padding: 10px 12px; border-radius: 6px; cursor: pointer;
-      border: 1px solid var(--line); font-size: 13.5px;
+      padding: 10px 12px; border-radius: 2px; cursor: pointer;
+      border-left: 2px solid var(--line); font-size: 15px; font-family: var(--serif);
     }
-    .models li small { display: block; color: var(--muted); font-size: 12px; }
-    .models li:hover { border-color: var(--muted); }
-    .models li.active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .models li small { display: block; color: var(--muted); font: 13px/1.4 var(--sans); margin-top: 2px; }
+    .models li:hover { border-left-color: var(--muted); }
+    .models li.active { border-left-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
     .viewer-hint { margin-top: 8px; font-size: 12px; color: var(--muted); }
     .stage { position: relative; min-width: 0; }
     .topo-btn {
       position: absolute; left: 12px; bottom: 12px;
-      font: 600 12.5px "IBM Plex Sans", sans-serif;
-      color: var(--text); background: rgba(15,17,21,.75);
-      border: 1px solid var(--line); border-radius: 99px;
+      font: 700 13px var(--sans);
+      color: var(--text); background: rgba(23,19,15,.8);
+      border: 1px solid var(--line); border-radius: 2px;
       padding: 7px 14px; cursor: pointer;
     }
     .topo-btn:hover { border-color: var(--accent); }
-    .topo-btn[aria-pressed="true"] { background: var(--accent); color: #111; border-color: var(--accent); }
+    .topo-btn[aria-pressed="true"] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
 
     /* ===== KLAUZULA ===== */
     footer {
       grid-column: 1 / -1;
-      font-size: 11.5px; line-height: 1.5;
+      font-size: 12px; line-height: 1.5;
       color: var(--muted);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 14px 20px;
+      padding: 14px 4px;
     }
 
     /* ===== TŁO WIDEO (ognisko) – plik media/campfire.mp4 ===== */
@@ -231,42 +213,40 @@
     .bg::after {           /* przyciemnienie, żeby tekst był czytelny */
       content: ""; position: absolute; inset: 0;
       background:
-        radial-gradient(ellipse at 50% 100%, transparent 0%, rgba(15,17,21,.55) 60%),
-        linear-gradient(to bottom, rgba(15,17,21,.75), rgba(15,17,21,.35) 60%, rgba(15,17,21,.6));
+        radial-gradient(ellipse at 50% 100%, transparent 0%, rgba(23,19,15,.55) 60%),
+        linear-gradient(to bottom, rgba(23,19,15,.75), rgba(23,19,15,.35) 60%, rgba(23,19,15,.6));
     }
     body.has-bg .bg { opacity: 1; }
-    body.has-bg .box,
-    body.has-bg .contact,
-    body.has-bg footer {
-      background: rgba(23, 26, 33, .72);
+    body.has-bg .box {
+      background: rgba(33, 27, 22, .74);
       -webkit-backdrop-filter: blur(8px);
       backdrop-filter: blur(8px);
     }
-    body.has-bg .card { background: rgba(29, 33, 42, .6); }
     @media (prefers-reduced-motion: reduce) { .bg { display: none; } }
 
     .print-btn {
       position: fixed; right: 20px; bottom: 20px;
-      background: var(--accent); color: #111;
-      font: 600 14px "IBM Plex Sans", sans-serif;
-      border: 0; border-radius: 99px; padding: 12px 20px;
+      background: var(--accent); color: var(--bg);
+      font: 700 14px var(--sans);
+      border: 0; border-radius: 2px; padding: 12px 20px;
       cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,.4);
     }
     .print-btn:hover { filter: brightness(1.1); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
     /* ===== TELEFON ===== */
-    @media (max-width: 760px) {
+    @media screen and (max-width: 760px) {
       body { padding-top: 24px; }
       .cv { grid-template-columns: 1fr; }
       .left { order: 2; }
       .right { order: 1; }
       .activities { order: 3; }
       footer { order: 4; }
-      .contact { width: 100%; min-width: 0; }
+      .contact { width: 100%; min-width: 0; padding-left: 14px; }
       .entry { flex-direction: column-reverse; }
       .clip { width: 100%; }
       .cards { grid-template-columns: 1fr; }
-      .card.wide, .card.full { grid-column: auto; }
+      .cards > .card, .cards > .card.wide, .cards > .card.half, .cards > .card.full { grid-column: auto; grid-row: auto; }
       .viewer-wrap { grid-template-columns: 1fr; }
       model-viewer { height: 300px; }
       .models { flex-direction: row; flex-wrap: wrap; }
@@ -277,28 +257,42 @@
     @media print {
       :root {
         --bg: #fff; --panel: #fff; --panel-2: #fff; --line: #cfcfcf;
-        --text: #111; --muted: #555; --accent: #b86e00; --accent-soft: #fff3df;
+        --text: #111; --body: #222; --muted: #555; --accent: #7d5a0e; --accent-soft: #f6ecd2;
       }
       body { padding: 0; font-size: 10px; }
       .cv { max-width: none; grid-template-columns: 190px 1fr; gap: 8px; }
       .box, .contact, footer { padding: 10px 12px; }
-      .role { font-size: 30px; }
+      .role { font-size: 34px; }
       .name { font-size: 14px; margin-top: 6px; }
       .summary { font-size: 10px; margin-top: 6px; color: #222; }
       header { padding-bottom: 8px; }
-      h2 { margin-bottom: 8px; font-size: 10px; }
-      .entry ul, .card p { color: #222; }
+      h2 { margin-bottom: 6px; font-size: 14px; }
       .entry + .entry { margin-top: 7px; padding-top: 7px; }
-      .entry h3 { font-size: 12px; }
+      .entry h3 { font-size: 12.5px; }
       .entry .desc { font-size: 9.5px; margin-bottom: 2px; }
-      .card { padding: 8px 10px; }
+      .card { padding: 6px 2px 2px; }
       .card h3 { font-size: 11px; }
       .card p { font-size: 9.5px; margin-top: 3px; }
       .chips span { font-size: 9px; padding: 1px 5px; }
       .skill-group + .skill-group { margin-top: 8px; }
-      .wave, .print-btn, .clip, .player, .bg, .viewer-wrap, .viewer-hint { display: none !important; }
+      .print-btn, .clip, .player, .bg, .viewer-wrap, .viewer-hint { display: none !important; }
       .print-only { display: block; }
-      footer { font-size: 7.5px; }
+      footer { font-size: 7.5px; padding: 6px 0 0; }
+      .contact { font-size: 9.5px; min-width: 0; padding: 2px 0 2px 10px; }
+      .contact b { width: 52px; }
+      .entry .sub { font-size: 10px; margin: 1px 0 3px; }
+      .entry .meta { font-size: 9.5px; }
+      .entry .desc { max-width: none; }
+      .entry ul { max-width: none; }
+      .entry li { margin: 1px 0; }
+      .lang li { font-size: 10px; padding: 2px 0; }
+      .lang em { font-size: 9.5px; }
+      .skill-group h3 { font-size: 10px; margin-bottom: 4px; }
+      .card .meta { font-size: 9.5px; }
+      .cards { gap: 4px 16px; }
+      .cards { grid-template-columns: repeat(3, 1fr); }
+      .cards > .card, .cards > .card.wide, .cards > .card.half, .cards > .card.full { grid-column: auto; grid-row: auto; }
+      header { align-items: flex-start; }
       .box, .card, .entry { break-inside: avoid; }
     }
   </style>
@@ -313,28 +307,12 @@
   <!-- ============ NAGŁÓWEK ============ -->
   <header>
     <div>
-      <h1 class="role">Game <span>Producer</span></h1>
+      <h1 class="role">Game producer</h1>
       <p class="name">Jarosław Domagała</p>
-      <div class="tagline">
-        <span>Audio</span><span>Game Design</span><span>3D</span><span>Product &amp; UX</span>
-      </div>
       <p class="summary">
-        Versatile game developer who connects the dots between audio, design and code.
-        I lead small teams, keep projects consistent and ask the uncomfortable questions early.
+        I work across audio, game design, 3D and code, and I use that range to lead small teams:
+        I keep projects consistent and ask the uncomfortable questions early.
       </p>
-      <svg class="wave" viewBox="0 0 220 22" aria-hidden="true">
-        <g fill="currentColor">
-          <rect x="0" y="9" width="3" height="4" rx="1.5"/><rect x="7" y="6" width="3" height="10" rx="1.5"/>
-          <rect x="14" y="2" width="3" height="18" rx="1.5"/><rect x="21" y="7" width="3" height="8" rx="1.5"/>
-          <rect x="28" y="4" width="3" height="14" rx="1.5"/><rect x="35" y="0" width="3" height="22" rx="1.5"/>
-          <rect x="42" y="5" width="3" height="12" rx="1.5"/><rect x="49" y="8" width="3" height="6" rx="1.5"/>
-          <rect x="56" y="3" width="3" height="16" rx="1.5"/><rect x="63" y="6" width="3" height="10" rx="1.5"/>
-          <rect x="70" y="9" width="3" height="4" rx="1.5"/><rect x="77" y="7" width="3" height="8" rx="1.5"/>
-          <rect x="84" y="4" width="3" height="14" rx="1.5"/><rect x="91" y="8" width="3" height="6" rx="1.5"/>
-          <rect x="98" y="10" width="3" height="2" rx="1"/><rect x="105" y="10" width="3" height="2" rx="1"/>
-          <rect x="112" y="10" width="3" height="2" rx="1"/><rect x="119" y="10" width="3" height="2" rx="1"/>
-        </g>
-      </svg>
     </div>
 
     <ul class="contact">
@@ -415,7 +393,7 @@
             <h3>MK Group</h3>
             <span class="meta">07.2025 – present</span>
           </div>
-          <p class="sub">App &amp; Product Developer · DTP Graphic Designer · Marketing agency</p>
+          <p class="sub">App and product developer, DTP graphic designer</p>
           <ul>
             <li>Lead the development of the company's customer-communication app – from idea to working product, using AI-assisted development</li>
             <li>Define product features and design the UI / UX based on client and user needs</li>
@@ -430,7 +408,7 @@
             <h3>Junked</h3>
             <span class="meta">2025</span>
           </div>
-          <p class="sub">Team Lead · Audio · Game Design · Unity · CDV team project</p>
+          <p class="sub">Team lead, audio, game design and Unity, CDV team project</p>
           <p class="desc">Roguelite FPP – dig up items with a metal detector; every find grants a power-up that makes the search more effective.</p>
           <ul>
             <li>Led the team: split the work, delegated tasks and kept the scope under control</li>
@@ -449,7 +427,7 @@
             <h3>House of Mirrors</h3>
             <span class="meta">2026</span>
           </div>
-          <p class="sub">Solo project · Unreal Engine</p>
+          <p class="sub">Solo project in Unreal Engine</p>
           <p class="desc">Horror game – a little girl gets lost in a hall of mirrors.</p>
           <ul>
             <li>Came up with the whole concept and built the game alone in Unreal, using AI tools</li>
@@ -465,7 +443,7 @@
             <h3>Student's Life</h3>
             <span class="meta">2024</span>
           </div>
-          <p class="sub">Game Designer · Unity · CDV Game Jam</p>
+          <p class="sub">Game designer and Unity developer, CDV Game Jam</p>
           <p class="desc">Card game about balancing university duties and everyday life with limited resources.</p>
           <ul>
             <li>Co-created the concept and designed the card and resource systems</li>
@@ -484,7 +462,7 @@
             <h3>Collegium Da Vinci, Poznań</h3>
             <span class="meta">2024 – present</span>
           </div>
-          <p class="sub">Game Development · Bachelor's degree</p>
+          <p class="sub">Game Development, bachelor's degree</p>
         </div>
       </article>
     </section>
@@ -496,7 +474,6 @@
     <div class="cards">
 
       <div class="card wide">
-        <span class="meta">Music</span>
         <h3>My tracks</h3>
         <p class="print-only">Listen online: <a href="https://bialorenki.github.io">bialorenki.github.io</a></p>
 
@@ -518,15 +495,18 @@
       </div>
 
       <div class="card">
-        <span class="meta">Game jam</span>
         <h3>CDV Game Jam 2024</h3>
         <p>Designed and built the card game <em>Student's Life</em> with a small team under jam deadline.</p>
+      </div>
+
+      <div class="card">
+        <h3>Music production</h3>
+        <p>Composing and producing in Ableton Live; sound design and voice recording for games.</p>
       </div>
 
       <!-- Modele 3D: pliki .glb w folderze models/, lista w MODELS na dole pliku.
            Pusta lista = karta się nie pokazuje. -->
       <div class="card full" id="modelsCard">
-        <span class="meta">3D · Blender</span>
         <h3>3D models</h3>
         <p class="print-only">Interactive 3D viewer: <a href="https://bialorenki.github.io">bialorenki.github.io</a></p>
         <div class="viewer-wrap">
@@ -539,25 +519,17 @@
           </div>
           <ul class="models" id="models"></ul>
         </div>
-        <p class="viewer-hint">Drag to rotate · scroll to zoom</p>
+        <p class="viewer-hint">Drag to rotate, scroll to zoom.</p>
       </div>
 
-      <div class="card">
-        <span class="meta">Solo dev</span>
+      <div class="card half">
         <h3>AI-assisted game development</h3>
         <p>Exploring how AI tools speed up prototyping – <em>House of Mirrors</em> was built solo this way.</p>
       </div>
 
-      <div class="card">
-        <span class="meta">Product</span>
+      <div class="card half">
         <h3>Vibe-coded business tools</h3>
         <p>Shipping real software for clients at work – from feature idea to UI and deployment.</p>
-      </div>
-
-      <div class="card">
-        <span class="meta">Audio</span>
-        <h3>Music production</h3>
-        <p>Composing and producing in Ableton Live; sound design and voice recording for games.</p>
       </div>
 
     </div>
@@ -588,12 +560,12 @@
   /* ===== MODELE 3D – pliki .glb w folderze models/ ===== */
   const MODELS = [
     // { title: "Nazwa modelu", note: "np. 12k tris · PBR", file: "models/nazwa.glb" },
-    { title: "Twisted Tree", note: "Sculpted in Blender · textured in Substance Painter",
+    { title: "Twisted Tree", note: "Sculpted in Blender, textured in Substance Painter",
       file: "models/twisted-tree.glb" },
     // wire: wersja z widoczną topologią (szary materiał + krawędzie)
-    { title: "Garbage Leg", note: "Junked · character model &amp; retopo · concept art: Adam Słodczyk",
+    { title: "Garbage Leg", note: "Junked character, modeled and retopologized by me, concept art by Adam Słodczyk",
       file: "models/garbage-leg.glb", wire: "models/garbage-leg-wire.glb" },
-    { title: "Scrappy Sally", note: "Junked · character model &amp; retopo · concept art: Adam Słodczyk",
+    { title: "Scrappy Sally", note: "Junked character, modeled and retopologized by me, concept art by Adam Słodczyk",
       file: "models/scrappy-sally.glb", wire: "models/scrappy-sally-wire.glb" },  ];
 
   const modelsCard = document.getElementById("modelsCard");
