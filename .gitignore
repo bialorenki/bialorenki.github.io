@@ -1,1 +1,4 @@
 cv_wzor.jpg
+# oryginały audio – na stronie są wersje mp3
+audio/sfx/*.wav
+audio/sfx/voice_mod-*.mp3
