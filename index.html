@@ -260,13 +260,17 @@
         --bg: #fff; --panel: #fff; --panel-2: #fff; --line: #cfcfcf;
         --text: #111a55; --body: #222; --muted: #555; --accent: #1d2ca8; --accent-soft: #e6e8f6;
       }
-      body { padding: 0; font-size: 10px; }
+      body { padding: 0; font-size: 9.7px; line-height: 1.42; }
+      .right, .left { gap: 6px; }
+      .entry .sub { margin: 0 0 2px; }
+      .chips { gap: 3px; }
+      h2 { margin-bottom: 4px; }
       .cv { max-width: none; grid-template-columns: 190px 1fr; gap: 8px; }
       .box, .contact, footer { padding: 10px 12px; }
-      .role { font-size: 34px; }
+      .role { font-size: 32px; }
       .name { font-size: 14px; margin-top: 6px; }
       .summary { font-size: 10px; margin-top: 6px; color: #222; }
-      header { padding-bottom: 8px; }
+      header { padding: 0 0 4px; }
       h2 { margin-bottom: 6px; font-size: 14px; }
       .entry + .entry { margin-top: 7px; padding-top: 7px; }
       .entry h3 { font-size: 12.5px; }
@@ -291,7 +295,7 @@
       .skill-group h3 { font-size: 10px; margin-bottom: 4px; }
       .card .meta { font-size: 9.5px; }
       .cards { gap: 4px 16px; }
-      .cards { grid-template-columns: repeat(4, 1fr); }
+      .cards { grid-template-columns: repeat(3, 1fr); }
       .cards > .card, .cards > .card.wide, .cards > .card.half, .cards > .card.full { grid-column: auto; grid-row: auto; }
       header { align-items: flex-start; }
       .box, .card, .entry { break-inside: avoid; }
@@ -472,6 +476,21 @@
         </div>
         <figure class="clip"><video src="media/students-life.mp4" autoplay muted loop playsinline></video></figure>
       </article>
+
+      <article class="entry">
+        <div class="entry-body">
+          <div class="entry-head">
+            <h3>Make my mind</h3>
+            <span class="meta">2016 – 2018</span>
+          </div>
+          <p class="sub">Co-owner and management board member, product owner, HR-tech startup</p>
+          <ul>
+            <li>As product owner, shaped the concept of a recruitment app and an in-house ATS, designed the first mock-ups and wrote the investor deck</li>
+            <li>Found and managed external developers, mentored interns</li>
+            <li>Represented the company at Wolves Summit, ABSL Start-up Challenge and European Startup Days 2017</li>
+          </ul>
+        </div>
+      </article>
     </section>
 
     <section class="box">
@@ -506,7 +525,7 @@
         <div class="player" data-tracks="SFX_VO"></div>
       </div>
 
-      <div class="card half">
+      <div class="card half no-print">
         <h3>CDV Game Jam 2024</h3>
         <p>Designed and built the card game <em>Student's Life</em> with a small team under jam deadline.</p>
       </div>
