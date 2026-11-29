@@ -637,6 +637,8 @@
       file: "models/garbage-leg.glb", wire: "models/garbage-leg-wire.glb" },
     { title: "Scrappy Sally", note: "Junked character, modeled and retopologized by me, concept art by Adam Słodczyk",
       file: "models/scrappy-sally.glb", wire: "models/scrappy-sally-wire.glb" },
+    { title: "Grappling gun (FPP)", note: "Modeled and animated from scratch in Blender: the gun and its first-person firing animation",
+      file: "models/grappling-gun.glb", anim: true },
     { title: "Allagash alien", note: "Sculpted, rigged, posed and shaded in Blender (procedural skin, baked for the web), based on reference art by another artist",
       file: "models/allagash.glb?v=2" },
   ];
@@ -664,6 +666,8 @@
     function render() {
       const m = MODELS[currentModel];
       viewer.src = topo && m.wire ? m.wire : m.file;
+      viewer.autoplay = !!m.anim;   // modele z animacją odtwarzają ją w pętli
+      if (!m.anim) viewer.pause && viewer.pause();
       topoBtn.hidden = !m.wire;
       topoBtn.setAttribute("aria-pressed", topo && !!m.wire);
       topoBtn.textContent = topo && m.wire ? "Show textures" : "Show topology";
