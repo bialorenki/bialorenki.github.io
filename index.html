@@ -128,6 +128,8 @@
       background: var(--panel-2);
     }
     .clip video, .clip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .clip.plain { background: none; }
+    .clip.plain img { object-fit: contain; }
 
     /* ===== ACTIVITIES ===== */
     .activities { grid-column: 1 / -1; }
@@ -451,7 +453,7 @@
             <li>Co-designed the gameplay with the team</li>
           </ul>
         </div>
-        <figure class="clip"><img src="media/przeprowadzka.jpg" alt="3D-printable furniture pieces from Przeprowadzka, rendered in Blender"></figure>
+        <figure class="clip plain"><img src="media/przeprowadzka.png" alt="3D-printable furniture pieces from Przeprowadzka, rendered in Blender"></figure>
       </article>
 
       <article class="entry">
