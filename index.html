@@ -607,9 +607,24 @@
     function show(i) {
       currentModel = i;
       [...ul.children].forEach((li, j) => li.classList.toggle("active", j === i));
+      // nowy model = domyślne ujęcie kamery
+      viewer.cameraOrbit = "0deg 75deg 105%";
+      viewer.cameraTarget = "auto auto auto";
+      viewer.fieldOfView = "auto";
       render();
     }
-    topoBtn.onclick = () => { topo = !topo; render(); };
+    // przełączanie tekstury/topologia: zachowaj kąt, zoom i punkt widzenia kamery
+    topoBtn.onclick = () => {
+      const o = viewer.getCameraOrbit(), t = viewer.getCameraTarget(), fov = viewer.getFieldOfView();
+      viewer.addEventListener("load", () => {
+        viewer.cameraOrbit = `${o.theta}rad ${o.phi}rad ${o.radius}m`;
+        viewer.cameraTarget = `${t.x}m ${t.y}m ${t.z}m`;
+        viewer.fieldOfView = `${fov}deg`;
+        viewer.jumpCameraToGoal();
+      }, { once: true });
+      topo = !topo;
+      render();
+    };
     show(0);
     if (MODELS.length === 1) {
       ul.remove();
