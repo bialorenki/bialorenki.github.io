@@ -492,33 +492,24 @@
     <h2>Activities</h2>
     <div class="cards">
 
-      <div class="card wide no-print">
-        <h3>My tracks</h3>
-        <p class="print-only">Listen online: <a href="https://bialorenki.github.io">bialorenki.github.io</a></p>
-
-        <!-- Utwory: wrzuć pliki .mp3 do folderu audio/ i wpisz je w TRACKS na dole pliku -->
-        <div class="player" id="player">
-          <div class="now">
-            <button class="play" id="playBtn" aria-label="Play">
-              <svg id="playIcon" viewBox="0 0 16 16"><path fill="currentColor" d="M4 2l10 6-10 6z"/></svg>
-            </button>
-            <div class="now-info">
-              <div class="now-title" id="nowTitle">—</div>
-              <div class="bar" id="bar"><i id="barFill"></i></div>
-            </div>
-            <span class="time" id="time">0:00</span>
-          </div>
-          <ul class="tracks" id="tracks"></ul>
-          <audio id="audio" preload="metadata"></audio>
-        </div>
+      <!-- Odtwarzacze: listy plików w MUSIC i SFX_VO na dole pliku.
+           Pusta lista = karta się nie pokazuje. -->
+      <div class="card half no-print" id="musicCard">
+        <h3>Music</h3>
+        <div class="player" data-tracks="MUSIC"></div>
       </div>
 
-      <div class="card">
+      <div class="card half no-print" id="sfxCard">
+        <h3>Sound effects &amp; voice-over</h3>
+        <div class="player" data-tracks="SFX_VO"></div>
+      </div>
+
+      <div class="card half">
         <h3>CDV Game Jam 2024</h3>
         <p>Designed and built the card game <em>Student's Life</em> with a small team under jam deadline.</p>
       </div>
 
-      <div class="card">
+      <div class="card half">
         <h3>Music production</h3>
         <p>Composing and producing in Ableton Live; sound design and voice recording for games.</p>
       </div>
@@ -567,13 +558,18 @@
 <button class="print-btn" onclick="window.print()">Download PDF</button>
 
 <script>
-  /* ===== LISTA UTWORÓW – pliki w folderze audio/ ===== */
-  const TRACKS = [
+  /* ===== MUZYKA – pliki w folderze audio/ ===== */
+  const MUSIC = [
     { title: "17_XI_2026_HOM2-1", file: "audio/17_XI_2026_HOM2-1.mp3" },
     { title: "14_XI_2026",        file: "audio/14_XI_2026.mp3" },
     { title: "29_X_2026",         file: "audio/29_X_2026.mp3" },
     { title: "30_IX_2026_M1",     file: "audio/30_IX_2026_M1.mp3" },
     { title: "7_V_2026_M",        file: "audio/7_V_2026_M.mp3" },
+  ];
+
+  /* ===== EFEKTY DŹWIĘKOWE I VOICE-OVER – pliki w folderze audio/sfx/ ===== */
+  const SFX_VO = [
+    // { title: "Metal detector beep", file: "audio/sfx/detector.mp3" },
   ];
 
   /* ===== MODELE 3D – pliki .glb w folderze models/ ===== */
@@ -657,51 +653,75 @@
   bgVideo.addEventListener("canplay", showBg);
   bgVideo.addEventListener("error", () => bgVideo.closest(".bg").remove());
 
-  // Odtwarzacz
-  const audio = document.getElementById("audio");
-  const list = document.getElementById("tracks");
-  const playBtn = document.getElementById("playBtn");
-  const icon = document.getElementById("playIcon");
+  // Odtwarzacze audio (ten sam komponent dla muzyki i SFX/VO)
   const PLAY = '<path fill="currentColor" d="M4 2l10 6-10 6z"/>';
   const PAUSE = '<path fill="currentColor" d="M3 2h4v12H3zM9 2h4v12H9z"/>';
-  let current = -1;
-
   const fmt = s => isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "–";
+  const LISTS = { MUSIC, SFX_VO };
+  const allAudio = [];
 
-  TRACKS.forEach((t, i) => {
-    const li = document.createElement("li");
-    li.innerHTML = `<span>${i + 1}. ${t.title}</span><span></span>`;
-    li.onclick = () => load(i, true);
-    list.appendChild(li);
-    const probe = new Audio(); probe.preload = "metadata"; probe.src = t.file;
-    probe.onloadedmetadata = () => li.lastChild.textContent = fmt(probe.duration);
-  });
+  function makePlayer(root, tracks) {
+    root.innerHTML = `
+      <div class="now">
+        <button class="play" aria-label="Play"><svg viewBox="0 0 16 16">${PLAY}</svg></button>
+        <div class="now-info">
+          <div class="now-title">—</div>
+          <div class="bar"><i></i></div>
+        </div>
+        <span class="time">0:00</span>
+      </div>
+      <ul class="tracks"></ul>`;
+    const audio = new Audio(); audio.preload = "metadata"; allAudio.push(audio);
+    const [btn, icon, title, bar, fill, time, list] =
+      ["button", "svg", ".now-title", ".bar", ".bar i", ".time", ".tracks"].map(q => root.querySelector(q));
+    let current = -1;
 
-  function load(i, play) {
-    current = i;
-    audio.src = TRACKS[i].file;
-    document.getElementById("nowTitle").textContent = TRACKS[i].title;
-    [...list.children].forEach((li, j) => li.classList.toggle("active", j === i));
-    if (play) audio.play();
+    tracks.forEach((t, i) => {
+      const li = document.createElement("li");
+      li.innerHTML = `<span>${i + 1}. ${t.title}</span><span></span>`;
+      li.onclick = () => load(i, true);
+      list.appendChild(li);
+      const probe = new Audio(); probe.preload = "metadata"; probe.src = t.file;
+      probe.onloadedmetadata = () => li.lastChild.textContent = fmt(probe.duration);
+    });
+
+    function load(i, play) {
+      current = i;
+      audio.src = tracks[i].file;
+      title.textContent = tracks[i].title;
+      [...list.children].forEach((li, j) => li.classList.toggle("active", j === i));
+      if (play) audio.play();
+    }
+    btn.onclick = () => {
+      if (current < 0) return load(0, true);
+      audio.paused ? audio.play() : audio.pause();
+    };
+    audio.onplay = () => {
+      icon.innerHTML = PAUSE; btn.setAttribute("aria-label", "Pause");
+      allAudio.forEach(a => a !== audio && a.pause());   // gra tylko jeden odtwarzacz naraz
+    };
+    audio.onpause = () => { icon.innerHTML = PLAY; btn.setAttribute("aria-label", "Play"); };
+    audio.onended = () => current + 1 < tracks.length ? load(current + 1, true) : (icon.innerHTML = PLAY);
+    audio.ontimeupdate = () => {
+      fill.style.width = (audio.currentTime / audio.duration * 100 || 0) + "%";
+      time.textContent = fmt(audio.currentTime);
+    };
+    bar.onclick = e => {
+      if (!audio.duration) return;
+      const r = bar.getBoundingClientRect();
+      audio.currentTime = (e.clientX - r.left) / r.width * audio.duration;
+    };
+    load(0, false);
   }
 
-  playBtn.onclick = () => {
-    if (current < 0) return load(0, true);
-    audio.paused ? audio.play() : audio.pause();
-  };
-  audio.onplay = () => icon.innerHTML = PAUSE;
-  audio.onpause = () => icon.innerHTML = PLAY;
-  audio.onended = () => current + 1 < TRACKS.length ? load(current + 1, true) : (icon.innerHTML = PLAY);
-  audio.ontimeupdate = () => {
-    document.getElementById("barFill").style.width = (audio.currentTime / audio.duration * 100 || 0) + "%";
-    document.getElementById("time").textContent = fmt(audio.currentTime);
-  };
-  document.getElementById("bar").onclick = e => {
-    if (!audio.duration) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    audio.currentTime = (e.clientX - r.left) / r.width * audio.duration;
-  };
-  if (TRACKS.length) load(0, false);
+  document.querySelectorAll(".player[data-tracks]").forEach(root => {
+    const tracks = LISTS[root.dataset.tracks] || [];
+    if (tracks.length) makePlayer(root, tracks);
+    else root.closest(".card").remove();
+  });
+  // jeśli został tylko jeden odtwarzacz, niech zajmie całą szerokość
+  const players = document.querySelectorAll("#musicCard, #sfxCard");
+  if (players.length === 1) players[0].classList.replace("half", "full");
 </script>
 </body>
 </html>
