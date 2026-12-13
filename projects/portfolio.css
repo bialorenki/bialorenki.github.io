@@ -1,0 +1,48 @@
+:root { --portfolio-ink:#111a55; --portfolio-body:#2c3462; --portfolio-accent:#1d2ca8; --portfolio-rule:#cdbfa5; --portfolio-paper:#f6f1e6; --portfolio-bg:#ece4d3; }
+.portfolio-nav { display:flex; flex-basis:100%; gap:10px 24px; flex-wrap:wrap; }
+.portfolio-nav a { font-weight:700; color:var(--portfolio-accent); text-decoration:underline; text-underline-offset:.25em; }
+.cv .projects { grid-column:1 / -1; }
+.project-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 28px; }
+.project-card { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.35fr); gap:16px; padding:16px 0; border-top:1px solid var(--portfolio-rule); min-width:0; }
+.project-thumb { display:grid; align-content:center; text-align:center; aspect-ratio:16/10; background:#e2d8c4; color:var(--portfolio-ink); overflow:hidden; }
+.project-thumb img { display:block; width:100%; height:100%; object-fit:cover; grid-area:1 / 1; align-self:stretch; }
+.project-thumb span { font:400 clamp(1.05rem,2.1vw,1.6rem)/1.2 "Young Serif",Georgia,serif; padding:8px; }
+.project-thumb small { font-size:.8rem; }
+.project-kicker { color:var(--portfolio-body); font-size:.82rem; }
+.project-copy { min-width:0; }
+.project-copy h3 { margin:.25rem 0 .4rem; font:400 1.28rem/1.18 "Young Serif",Georgia,serif; }
+.project-intro { color:var(--portfolio-body); line-height:1.45; }
+.project-more { display:inline-block; padding:.45rem 0; color:var(--portfolio-accent); font-weight:700; text-decoration:underline; text-underline-offset:.22em; }
+.project-more:hover, .portfolio-nav a:hover { text-decoration-thickness:2px; }
+.case-page { margin:0; background:var(--portfolio-bg); color:var(--portfolio-ink); font:16px/1.62 "Atkinson Hyperlegible",system-ui,sans-serif; }
+.case-page * { box-sizing:border-box; }
+.case-page a { color:var(--portfolio-accent); text-underline-offset:.22em; }
+.case-page a:focus-visible { outline:2px solid var(--portfolio-accent); outline-offset:3px; }
+.case-shell { width:min(calc(100% - 32px),900px); margin:28px auto 64px; }
+.case-nav { display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; font-weight:700; margin-bottom:16px; }
+.case-article { background:var(--portfolio-paper); padding:clamp(20px,5vw,56px); }
+.case-article h1, .case-article h2 { font-family:"Young Serif",Georgia,serif; font-weight:400; line-height:1.12; }
+.case-article h1 { margin:.25em 0; font-size:clamp(2rem,7vw,4.6rem); overflow-wrap:anywhere; }
+.case-article h2 { margin:0 0 .6rem; font-size:1.55rem; }
+.case-article p { margin:0 0 1rem; color:var(--portfolio-body); max-width:67ch; }
+.case-article .case-deck { font-size:clamp(1.05rem,2.5vw,1.35rem); }
+.case-meta { color:var(--portfolio-body); margin:0; font-size:.9rem; }
+.case-role { border-top:1px solid var(--portfolio-rule); padding-top:14px; }
+.case-block { margin-top:32px; }
+.case-media { margin:16px 0; }
+.case-media img,.case-media video { display:block; width:100%; max-height:72vh; object-fit:contain; background:#e2d8c4; }
+.case-media figcaption { margin-top:8px; color:var(--portfolio-body); font-size:.9rem; }
+.case-audio { display:grid; gap:12px; }
+.case-audio figure { margin:0; }
+.case-audio audio { display:block; width:min(100%,520px); margin-top:5px; }
+.case-next { border-top:1px solid var(--portfolio-rule); margin-top:30px; padding-top:16px; }
+@media screen and (max-width:880px) { .project-list { grid-template-columns:1fr; } }
+@media screen and (max-width:455px) { .project-card { grid-template-columns:1fr; gap:12px; } .project-thumb { width:100%; } .case-shell { margin-top:16px; } }
+@media print {
+ .cv .portfolio-nav,.cv .project-thumb,.cv .project-more,.case-nav,.case-next,.case-media video,.case-audio audio { display:none !important; }
+ .cv .project-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 12px; }
+ .cv .project-card { display:block; padding:5px 0; break-inside:avoid; }
+ .cv .project-copy h3 { font-size:11pt; margin:1px 0; }
+ .cv .project-kicker,.cv .project-intro { font-size:8pt; line-height:1.3; }
+ .case-shell { width:100%; margin:0; } .case-article { padding:0; background:#fff; }
+}

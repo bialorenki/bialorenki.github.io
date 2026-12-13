@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="projects/portfolio.css">
   <title>Jarosław Domagała, game producer</title>
   <meta name="description" content="CV of Jarosław Domagała – Game Producer with a background in audio, game design, 3D and product / UI-UX.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -334,6 +335,9 @@
       <!-- TODO: link do portfolio (itch.io), jeśli założysz:
       <li><b>Portfolio</b> <a href="https://NICK.itch.io" target="_blank" rel="noopener">NICK.itch.io</a></li> -->
     </ul>
+    <nav class="portfolio-nav no-print" aria-label="CV sections">
+      <a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#studio">Audio &amp; 3D</a>
+    </nav>
   </header>
 
   <!-- ============ LEWA KOLUMNA: SKILLS + LANGUAGES + EDUCATION ============ -->
@@ -414,9 +418,8 @@
     </section>
   </div>
 
-  <!-- ============ PRAWA KOLUMNA: EXPERIENCE ============ -->
   <div class="right">
-    <section class="box">
+    <section class="box" id="experience">
       <h2>Experience</h2>
 
       <article class="entry">
@@ -437,76 +440,6 @@
       <article class="entry">
         <div class="entry-body">
           <div class="entry-head">
-            <h3>Junked</h3>
-            <span class="meta">2025</span>
-          </div>
-          <p class="sub">Team lead, audio, game design and Unity, CDV team project</p>
-          <p class="desc">Roguelite FPP – dig up items with a metal detector; every find grants a power-up that makes the search more effective.</p>
-          <ul>
-            <li>Led the team: split the work, delegated tasks and kept the scope under control</li>
-            <li>Created the full audio and sound design</li>
-            <li>Modeled the main characters in Blender</li>
-            <li>Co-designed the core loop and worked on the Unity build</li>
-          </ul>
-        </div>
-        <!-- klip: wrzuć plik media/junked.mp4 -->
-        <figure class="clip"><video src="media/junked.mp4" autoplay muted loop playsinline></video></figure>
-      </article>
-
-      <article class="entry">
-        <div class="entry-body">
-          <div class="entry-head">
-            <h3>House of Mirrors</h3>
-            <span class="meta">2026</span>
-          </div>
-          <p class="sub">Solo project in Unreal Engine</p>
-          <p class="desc">Horror game – a little girl gets lost in a hall of mirrors.</p>
-          <ul>
-            <li>Came up with the whole concept and built the game alone in Unreal, using AI tools</li>
-            <li>Composed the music and designed the level</li>
-            <li>Directed the ghost voice-overs: vocal concept and recording sessions (lines written by someone else)</li>
-          </ul>
-        </div>
-        <figure class="clip"><video src="media/house-of-mirrors.mp4" autoplay muted loop playsinline></video></figure>
-      </article>
-
-      <article class="entry">
-        <div class="entry-body">
-          <div class="entry-head">
-            <h3>Przeprowadzka</h3>
-            <span class="meta">2024</span>
-          </div>
-          <p class="sub">Board and pieces design, production and game design, CDV team project</p>
-          <p class="desc">Board game about moving house: draw furniture from the rooms, pack it into your box and decide when to load it.
-            2nd place, jury award, in the CDV board game competition.</p>
-          <ul>
-            <li>Designed the board and the furniture pieces in Blender with Geometry Nodes, then 3D-printed the pieces</li>
-            <li>Prepared all production files and took the game to print – the cards, designed and illustrated by Adam Słodczyk, and the board</li>
-            <li>Co-designed the gameplay with the team</li>
-          </ul>
-        </div>
-        <figure class="clip plain"><img src="media/przeprowadzka.png" alt="3D-printable furniture pieces from Przeprowadzka, rendered in Blender"></figure>
-      </article>
-
-      <article class="entry">
-        <div class="entry-body">
-          <div class="entry-head">
-            <h3>Student's Life</h3>
-            <span class="meta">2024</span>
-          </div>
-          <p class="sub">Game designer, CDV Game Jam</p>
-          <p class="desc">Card game about balancing university duties and everyday life with limited resources.</p>
-          <ul>
-            <li>Co-created the concept and designed the card and resource systems</li>
-            <li>Kept the design consistent across the team; worked on the Unity build</li>
-          </ul>
-        </div>
-        <figure class="clip"><video src="media/students-life.mp4" autoplay muted loop playsinline></video></figure>
-      </article>
-
-      <article class="entry">
-        <div class="entry-body">
-          <div class="entry-head">
             <h3>Make my mind</h3>
             <span class="meta">2016 – 2018</span>
           </div>
@@ -519,12 +452,71 @@
         </div>
       </article>
     </section>
-
   </div>
 
+  <section class="box projects" id="projects" aria-labelledby="projects-heading">
+    <h2 id="projects-heading">Projects</h2>
+    <div class="project-list">
+      <article class="project-card">
+        <a class="project-thumb" href="projects/junked/" tabindex="-1" aria-hidden="true"><img src="media/junked-gameplay-poster.jpg" alt="" loading="lazy" decoding="async"></a>
+        <div class="project-copy">
+          <p class="project-kicker">2025 · Team project · First-person roguelite</p>
+          <h3>Junked</h3>
+          <p class="project-intro">A first-person roguelite where a metal detector turns a patch of forest into a hunt. Each item you dig up changes how you search for the next one.</p>
+          <a class="project-more" href="projects/junked/" aria-label="Read more about Junked">Read more <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="project-card">
+        <a class="project-thumb" href="projects/house-of-mirrors/" tabindex="-1" aria-hidden="true"><img src="media/hom-gameplay-poster.jpg" alt="" loading="lazy" decoding="async"></a>
+        <div class="project-copy">
+          <p class="project-kicker">2026 · Solo project · First-person horror</p>
+          <h3>House of Mirrors</h3>
+          <p class="project-intro">A girl steps into a hall of mirrors and finds a space much larger than it should be. Looking and looking away are both part of how she gets through it.</p>
+          <a class="project-more" href="projects/house-of-mirrors/" aria-label="Read more about House of Mirrors">Read more <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="project-card">
+        <a class="project-thumb" href="projects/przeprowadzka/" tabindex="-1" aria-hidden="true"><img src="media/przeprowadzka.png" alt="" loading="lazy" decoding="async"></a>
+        <div class="project-copy">
+          <p class="project-kicker">2024 · Team project · Board game</p>
+          <h3>Przeprowadzka</h3>
+          <p class="project-intro">A board game about moving house: pick furniture, fit it into your box and decide when it’s time to load up. The project took second place in CDV’s board game competition jury awards.</p>
+          <a class="project-more" href="projects/przeprowadzka/" aria-label="Read more about Przeprowadzka">Read more <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="project-card">
+        <a class="project-thumb" href="projects/students-life/" tabindex="-1" aria-hidden="true"><span>Student’s Life</span><small>CDV Game Jam</small></a>
+        <div class="project-copy">
+          <p class="project-kicker">2024 · CDV Game Jam · Card game</p>
+          <h3>Student’s Life</h3>
+          <p class="project-intro">A student-life card game built around one constraint: you only have so much to spend on university and everything else.</p>
+          <a class="project-more" href="projects/students-life/" aria-label="Read more about Student’s Life">Read more <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="project-card">
+        <a class="project-thumb" href="projects/magic-stone/" tabindex="-1" aria-hidden="true"><img src="media/magic-stone-poster.jpg" alt="" loading="lazy" decoding="async"></a>
+        <div class="project-copy">
+          <p class="project-kicker">Cinematic · Unreal Engine</p>
+          <h3>Magic Stone</h3>
+          <p class="project-intro">An Unreal Engine cinematic centered on a cave altar and a glowing vein running through a stone.</p>
+          <a class="project-more" href="projects/magic-stone/" aria-label="Read more about Magic Stone">Read more <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="project-card">
+        <a class="project-thumb" href="projects/campfire-vfx/" tabindex="-1" aria-hidden="true"><img src="media/campfire-vfx-poster.jpg" alt="" loading="lazy" decoding="async"></a>
+        <div class="project-copy">
+          <p class="project-kicker">Real-time effects · Unity</p>
+          <h3>Campfire VFX</h3>
+          <p class="project-intro">A Unity VFX Graph study: flames, smoke and embers in a night scene with the Allagash alien.</p>
+          <a class="project-more" href="projects/campfire-vfx/" aria-label="Read more about Campfire VFX">Read more <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <!-- ============ ACTIVITIES ============ -->
-  <section class="box activities">
-    <h2>Activities</h2>
+  <section class="box activities" id="studio">
+    <h2>Audio &amp; 3D</h2>
     <div class="cards">
 
       <!-- Odtwarzacze: listy plików w MUSIC i SFX_VO na dole pliku.
@@ -539,16 +531,6 @@
         <h3>Sound effects &amp; voice-over</h3>
         <p>House of Mirrors voice-overs: I set the vocal concept and directed the recording sessions. The lines were written by someone else.</p>
         <div class="player" data-tracks="SFX_VO"></div>
-      </div>
-
-      <div class="card half no-print">
-        <h3>CDV Game Jam 2024</h3>
-        <p>Designed and built the card game <em>Student's Life</em> with a small team under jam deadline.</p>
-      </div>
-
-      <div class="card half">
-        <h3>Music production</h3>
-        <p>Composing and producing in Ableton Live; sound design and voice recording for games.</p>
       </div>
 
       <!-- Modele 3D: pliki .glb w folderze models/, lista w MODELS na dole pliku.
@@ -567,37 +549,6 @@
           <ul class="models" id="models"></ul>
         </div>
         <p class="viewer-hint">Drag to rotate, scroll to zoom.</p>
-      </div>
-
-      <div class="card full no-print">
-        <h3>Junked gameplay</h3>
-        <p>A short cut of the game: the camper base, the metal detector, the forest and the digging minigame, with our soundtrack underneath.</p>
-        <video class="cine" src="media/junked-gameplay.mp4" poster="media/junked-gameplay-poster.jpg"
-               controls preload="none" playsinline></video>
-      </div>
-
-      <div class="card full no-print">
-        <h3>House of Mirrors gameplay</h3>
-        <p>A short cut of the game: a foggy fairground at night, the carousel and the hall of mirrors where the girl gets lost, with my music underneath.</p>
-        <video class="cine" src="media/hom-gameplay.mp4" poster="media/hom-gameplay-poster.jpg"
-               controls preload="none" playsinline></video>
-      </div>
-
-      <div class="card full no-print">
-        <h3>Campfire VFX</h3>
-        <p>A campfire made in Unity with VFX Graph: flames, smoke and embers, shown in a short night scene with my Allagash alien.</p>
-        <video class="cine" src="media/campfire-vfx.mp4" poster="media/campfire-vfx-poster.jpg"
-               autoplay muted loop playsinline></video>
-      </div>
-
-      <div class="card full">
-        <h3>Magic Stone</h3>
-        <p class="no-print">An Unreal Engine cinematic: a cave with an altar and a glowing stone.
-           I designed the whole scene, built the animated shader for the glowing vein inside the stone,
-           made the materials in Substance Painter and created the lighting.</p>
-        <p class="print-only">Unreal Engine cinematic, watch at <a href="https://bialorenki.github.io">bialorenki.github.io</a></p>
-        <video class="cine" src="media/magic-stone.mp4" poster="media/magic-stone-poster.jpg"
-               controls preload="none" playsinline></video>
       </div>
 
     </div>
