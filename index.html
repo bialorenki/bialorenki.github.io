@@ -225,9 +225,11 @@
       -webkit-backdrop-filter: blur(8px);
       backdrop-filter: blur(8px);
     }
-    .project-thumb .project-loop { grid-area:1 / 1; width:100%; height:100%; display:block; object-fit:cover; align-self:stretch; pointer-events:none; }
-    .project-loop[hidden] { display:none !important; }
-    @media (prefers-reduced-motion: reduce) { .bg,.project-loop { display:none !important; } }
+    .project-thumb { position:relative; }
+    .project-thumb .project-preview { position:absolute; inset:0; display:block; }
+    .project-thumb .project-preview img { width:100%; height:100%; object-fit:cover; }
+    #project-preview-toggle { margin:0 0 .45rem; }
+    @media (prefers-reduced-motion: reduce) { .bg { display:none; } }
 
     .print-btn {
       position: fixed; right: 20px; bottom: 20px;
@@ -457,9 +459,10 @@
 
     <section class="box projects" id="projects" aria-labelledby="projects-heading">
       <h2 id="projects-heading">Projects</h2>
+      <button class="case-topology no-print" id="project-preview-toggle" type="button" hidden>Pause previews</button>
       <div class="project-list">
         <article class="project-card">
-          <a class="project-thumb" href="projects/junked/" tabindex="-1" aria-hidden="true"><img src="media/junked-gameplay-poster.jpg" alt="" loading="lazy" decoding="async"><video class="project-loop" data-loop-src="media/junked.mp4" poster="media/junked-gameplay-poster.jpg" muted loop playsinline preload="none" hidden></video></a>
+          <a class="project-thumb" href="projects/junked/" tabindex="-1" aria-hidden="true"><picture class="project-preview"><source class="project-still" media="(prefers-reduced-motion: reduce)" srcset="media/junked-gameplay-poster.jpg"><img src="media/junked-preview.webp" alt="" loading="lazy" decoding="async"></picture></a>
           <div class="project-copy">
             <p class="project-kicker">2025 · Team project · First-person roguelite</p>
             <h3>Junked</h3>
@@ -477,7 +480,7 @@
           </div>
         </article>
         <article class="project-card">
-          <a class="project-thumb" href="projects/house-of-mirrors/" tabindex="-1" aria-hidden="true"><img src="media/hom-gameplay-poster.jpg" alt="" loading="lazy" decoding="async"><video class="project-loop" data-loop-src="media/house-of-mirrors.mp4" poster="media/hom-gameplay-poster.jpg" muted loop playsinline preload="none" hidden></video></a>
+          <a class="project-thumb" href="projects/house-of-mirrors/" tabindex="-1" aria-hidden="true"><picture class="project-preview"><source class="project-still" media="(prefers-reduced-motion: reduce)" srcset="media/hom-gameplay-poster.jpg"><img src="media/house-of-mirrors-preview.webp" alt="" loading="lazy" decoding="async"></picture></a>
           <div class="project-copy">
             <p class="project-kicker">2026 · Four-person team · First-person horror</p>
             <h3>House of Mirrors</h3>
@@ -651,31 +654,25 @@
     }
   }
 
-  // Play the original thumbnail clips only while visible, with stills as fallbacks.
-  const projectLoops = document.querySelectorAll("video[data-loop-src]");
-  const reduceLoopMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const loopObserver = new IntersectionObserver(entries => {
-    for (const {target: container, isIntersecting} of entries) {
-      const clip = container.querySelector("video[data-loop-src]");
-      if (!isIntersecting || reduceLoopMotion.matches) { clip.pause(); continue; }
-      if (!clip.hasAttribute("src")) clip.src = clip.dataset.loopSrc;
-      clip.play().catch(() => {});
-    }
-  }, {threshold:0.1});
-  for (const clip of projectLoops) {
-    clip.muted = true;
-    clip.addEventListener("playing", () => { clip.hidden = reduceLoopMotion.matches; });
-    clip.addEventListener("error", () => { clip.hidden = true; });
-    loopObserver.observe(clip.closest(".project-thumb"));
-  }
-  reduceLoopMotion.addEventListener("change", () => {
-    for (const clip of projectLoops) {
-      if (reduceLoopMotion.matches) { clip.pause(); clip.hidden = true; }
-      const container = clip.closest(".project-thumb");
-      loopObserver.unobserve(container);
-      loopObserver.observe(container);
-    }
+  // Animated images don't depend on video autoplay permissions.
+  const previewButton = document.getElementById("project-preview-toggle");
+  const stillSources = document.querySelectorAll(".project-still");
+  const previewMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let previewsPaused = previewMotion.matches;
+  const setPreviewMode = () => {
+    for (const source of stillSources) source.media = previewsPaused ? "all" : "not all";
+    previewButton.textContent = previewsPaused ? "Play previews" : "Pause previews";
+  };
+  previewButton.addEventListener("click", () => {
+    previewsPaused = !previewsPaused;
+    setPreviewMode();
   });
+  previewMotion.addEventListener("change", event => {
+    previewsPaused = event.matches;
+    setPreviewMode();
+  });
+  setPreviewMode();
+  previewButton.hidden = false;
 
   // Klipy: jeśli pliku nie ma, ukryj ramkę
   document.querySelectorAll(".clip video").forEach(v => {
