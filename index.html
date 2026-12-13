@@ -225,7 +225,10 @@
       -webkit-backdrop-filter: blur(8px);
       backdrop-filter: blur(8px);
     }
-    @media (prefers-reduced-motion: reduce) { .bg { display: none; } }
+    .project-thumb .project-loop { grid-area:1 / 1; width:100%; height:100%; display:block; object-fit:cover; align-self:stretch; pointer-events:none; }
+    .small-project-loop { width:100%; height:auto; max-height:240px; object-fit:contain; }
+    .project-loop[hidden] { display:none !important; }
+    @media (prefers-reduced-motion: reduce) { .bg,.project-loop { display:none !important; } }
 
     .print-btn {
       position: fixed; right: 20px; bottom: 20px;
@@ -457,7 +460,7 @@
       <h2 id="projects-heading">Projects</h2>
       <div class="project-list">
         <article class="project-card">
-          <a class="project-thumb" href="projects/junked/" tabindex="-1" aria-hidden="true"><img src="media/junked-gameplay-poster.jpg" alt="" loading="lazy" decoding="async"></a>
+          <a class="project-thumb" href="projects/junked/" tabindex="-1" aria-hidden="true"><img src="media/junked-gameplay-poster.jpg" alt="" loading="lazy" decoding="async"><video class="project-loop" data-loop-src="media/junked.mp4" poster="media/junked-gameplay-poster.jpg" muted loop playsinline preload="none" hidden></video></a>
           <div class="project-copy">
             <p class="project-kicker">2025 · Team project · First-person roguelite</p>
             <h3>Junked</h3>
@@ -475,7 +478,7 @@
           </div>
         </article>
         <article class="project-card">
-          <a class="project-thumb" href="projects/house-of-mirrors/" tabindex="-1" aria-hidden="true"><img src="media/hom-gameplay-poster.jpg" alt="" loading="lazy" decoding="async"></a>
+          <a class="project-thumb" href="projects/house-of-mirrors/" tabindex="-1" aria-hidden="true"><img src="media/hom-gameplay-poster.jpg" alt="" loading="lazy" decoding="async"><video class="project-loop" data-loop-src="media/house-of-mirrors.mp4" poster="media/hom-gameplay-poster.jpg" muted loop playsinline preload="none" hidden></video></a>
           <div class="project-copy">
             <p class="project-kicker">2026 · Four-person team · First-person horror</p>
             <h3>House of Mirrors</h3>
@@ -527,6 +530,7 @@
       <div class="card no-print" id="students-life">
         <h3>Student’s Life</h3>
         <p>Card game about balancing university and everyday life, made as a team at the CDV Game Jam. I co-designed the card and resource systems.</p>
+        <video class="project-loop small-project-loop" data-loop-src="media/students-life.mp4" muted loop playsinline preload="none" aria-hidden="true" hidden></video>
       </div>
 
       <div class="card no-print" id="magic-stone">
@@ -648,6 +652,32 @@
       modelsCard.querySelector(".viewer-wrap").style.gridTemplateColumns = "1fr";
     }
   }
+
+  // Play the original thumbnail clips only while visible, with stills as fallbacks.
+  const projectLoops = document.querySelectorAll("video[data-loop-src]");
+  const reduceLoopMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const loopObserver = new IntersectionObserver(entries => {
+    for (const {target: container, isIntersecting} of entries) {
+      const clip = container.querySelector("video[data-loop-src]");
+      if (!isIntersecting || reduceLoopMotion.matches) { clip.pause(); continue; }
+      if (!clip.hasAttribute("src")) clip.src = clip.dataset.loopSrc;
+      clip.play().catch(() => {});
+    }
+  }, {threshold:0.1});
+  for (const clip of projectLoops) {
+    clip.muted = true;
+    clip.addEventListener("playing", () => { clip.hidden = reduceLoopMotion.matches; });
+    clip.addEventListener("error", () => { clip.hidden = true; });
+    loopObserver.observe(clip.closest(".project-thumb") || clip.closest(".card"));
+  }
+  reduceLoopMotion.addEventListener("change", () => {
+    for (const clip of projectLoops) {
+      if (reduceLoopMotion.matches) { clip.pause(); clip.hidden = true; }
+      const container = clip.closest(".project-thumb") || clip.closest(".card");
+      loopObserver.unobserve(container);
+      loopObserver.observe(container);
+    }
+  });
 
   // Klipy: jeśli pliku nie ma, ukryj ramkę
   document.querySelectorAll(".clip video").forEach(v => {
