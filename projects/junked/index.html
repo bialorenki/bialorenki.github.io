@@ -37,14 +37,15 @@
         <p>I designed several of the game’s assets and modeled Garbage Leg and Scrappy Sally in Blender, based on Adam Słodczyk’s concept art. I rigged both characters in Mixamo and implemented them in Unity.</p>
         <p><a href="../../#modelsCard">Explore the character models and their topology →</a></p>
           <p class="junked-hint">Drag the models to rotate. Switch to topology to see the mesh underneath the textures.</p>
+          <button class="case-topology" id="junked-spin" type="button" aria-controls="model-title" hidden>Pause auto-rotation</button>
         </div>
         <div class="junked-media" id="model-title" aria-label="Interactive character models"><div class="case-model-grid">
           <figure class="case-model" data-wire-src="../../models/scrappy-sally-wire.glb">
-            <model-viewer src="../../models/scrappy-sally.glb" alt="Interactive 3D model of Scrappy Sally" camera-controls touch-action="pan-y" interaction-prompt="none" loading="lazy" environment-image="neutral"></model-viewer>
+            <model-viewer src="../../models/scrappy-sally.glb" alt="Interactive 3D model of Scrappy Sally" camera-controls auto-rotate-delay="1500" rotation-per-second="20deg" touch-action="pan-y" interaction-prompt="none" loading="lazy" environment-image="neutral"></model-viewer>
             <figcaption><strong>Scrappy Sally</strong><button class="case-topology" type="button" aria-label="Show topology for Scrappy Sally" aria-pressed="false" hidden>Show topology</button></figcaption>
           </figure>
           <figure class="case-model" data-wire-src="../../models/garbage-leg-wire.glb">
-            <model-viewer src="../../models/garbage-leg.glb" alt="Interactive 3D model of Garbage Leg" camera-controls touch-action="pan-y" interaction-prompt="none" loading="lazy" environment-image="neutral"></model-viewer>
+            <model-viewer src="../../models/garbage-leg.glb" alt="Interactive 3D model of Garbage Leg" camera-controls auto-rotate-delay="1500" rotation-per-second="20deg" touch-action="pan-y" interaction-prompt="none" loading="lazy" environment-image="neutral"></model-viewer>
             <figcaption><strong>Garbage Leg</strong><button class="case-topology" type="button" aria-label="Show topology for Garbage Leg" aria-pressed="false" hidden>Show topology</button></figcaption>
           </figure>
         </div></div>
@@ -77,6 +78,27 @@
   <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
   <script>
     customElements.whenDefined("model-viewer").then(() => {
+      const models = document.querySelectorAll(".case-model model-viewer");
+      const spinButton = document.getElementById("junked-spin");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let spinning = !reducedMotion.matches;
+
+      function updateSpin() {
+        for (const model of models) model.toggleAttribute("auto-rotate", spinning);
+        spinButton.textContent = spinning ? "Pause auto-rotation" : "Start auto-rotation";
+      }
+
+      spinButton.addEventListener("click", () => {
+        spinning = !spinning;
+        updateSpin();
+      });
+      reducedMotion.addEventListener("change", (event) => {
+        spinning = !event.matches;
+        updateSpin();
+      });
+      updateSpin();
+      spinButton.hidden = false;
+
       for (const figure of document.querySelectorAll(".case-model")) {
         const viewer = figure.querySelector("model-viewer");
         const button = figure.querySelector("button");
