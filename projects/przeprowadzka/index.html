@@ -9,6 +9,22 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Young+Serif&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../portfolio.css">
+  <style>
+    .move-gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+    .move-gallery figure { margin:0; }
+    .move-gallery a { display:block; aspect-ratio:4/3; background:var(--portfolio-bg); }
+    .move-gallery img { width:100%; height:100%; object-fit:cover; display:block; }
+    .move-gallery figure:last-child img { object-fit:contain; }
+    .move-gallery figcaption { margin-top:5px; font-size:.9rem; color:var(--portfolio-body); }
+    .move-lightbox { width:min(94vw,900px); max-height:94vh; padding:14px; background:var(--portfolio-paper); color:var(--portfolio-ink); border:1px solid var(--portfolio-rule); }
+    .move-lightbox::backdrop { background:#151426cc; }
+    .move-lightbox-tools { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+    .move-lightbox-tools form { margin-left:auto; }
+    .move-lightbox img { width:100%; height:auto; max-height:70vh; object-fit:contain; display:block; }
+    .move-lightbox p { margin:8px 0 0; }
+    .move-video { max-width:320px; }
+    @media (max-width:620px) { .move-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } }
+  </style>
 </head>
 <body class="case-page">
   <main class="case-shell">
@@ -22,13 +38,69 @@
       </header>
       <section class="case-block" aria-labelledby="how-to-play"><h2 id="how-to-play">How it plays</h2><p>Players spend bubble wrap to buy furniture pieces, then fit them onto their own boards. There are also special cards. The first player to fill their board with furniture wins.</p></section>
       <section class="case-block"><h2>What I worked on</h2><p>I designed the board and built a modular furniture system in Blender with Geometry Nodes. I could adjust the pieces without rebuilding each model from scratch. When I 3D-printed them, they fit the board as intended.</p><p>I also prepared the production files and took the board and cards to print. Adam Słodczyk designed and illustrated the cards; we designed the gameplay as a team.</p></section>
-      <section class="case-block" aria-labelledby="media-title"><h2 id="media-title">Project image</h2><figure class="case-media"><img src="../../media/przeprowadzka.png" alt="3D-printable furniture pieces from Przeprowadzka, rendered in Blender" decoding="async"><figcaption>Furniture pieces designed in Blender for 3D printing.</figcaption></figure></section>
-
-      <!-- Add verified process notes, outcomes and credits after the interview.
-           For an approved screenshot or GIF, add a .case-media figure with an img
-           and a figcaption. Prefer a controllable video for looping footage. -->
+      <section class="case-block" aria-labelledby="media-title">
+        <h2 id="media-title">From model to tabletop</h2>
+        <p>Click a photo to take a closer look at the prototype and its 3D-printed parts.</p>
+        <div class="move-gallery">
+          <figure><a href="../../media/przeprowadzka-gallery/prototype.webp"><img src="../../media/przeprowadzka-gallery/prototype.webp" alt="The prototype laid out on a table, with colorful furniture on white grid boards" loading="lazy" decoding="async"></a><figcaption>Assembled prototype</figcaption></figure>
+          <figure><a href="../../media/przeprowadzka-gallery/furniture.webp"><img src="../../media/przeprowadzka-gallery/furniture.webp" alt="Close-up of colorful 3D-printed furniture pieces on a white grid" loading="lazy" decoding="async"></a><figcaption>Furniture on the board</figcaption></figure>
+          <figure><a href="../../media/przeprowadzka-gallery/boxed-pieces.webp"><img src="../../media/przeprowadzka-gallery/boxed-pieces.webp" alt="A box filled with boards and colorful 3D-printed pieces" loading="lazy" decoding="async"></a><figcaption>Pieces packed in the box</figcaption></figure>
+          <figure><a href="../../media/przeprowadzka-gallery/furniture-print.webp"><img src="../../media/przeprowadzka-gallery/furniture-print.webp" alt="Gray furniture pieces on the printer’s build plate" loading="lazy" decoding="async"></a><figcaption>Freshly printed furniture</figcaption></figure>
+          <figure><a href="../../media/przeprowadzka-gallery/board-print.webp"><img src="../../media/przeprowadzka-gallery/board-print.webp" alt="White grid boards sitting on the printer’s build plate" loading="lazy" decoding="async"></a><figcaption>Printing the player boards</figcaption></figure>
+          <figure><a href="../../media/przeprowadzka-gallery/bubble-wrap.webp"><img src="../../media/przeprowadzka-gallery/bubble-wrap.webp" alt="Pink pieces with rows of raised bumps on the printer’s build plate" loading="lazy" decoding="async"></a><figcaption>Bubble-wrap tokens</figcaption></figure>
+          <figure><a href="../../media/przeprowadzka.png"><img src="../../media/przeprowadzka.png" alt="Furniture pieces designed in Blender for 3D printing" loading="lazy" decoding="async"></a><figcaption>Blender render</figcaption></figure>
+        </div>
+        <dialog class="move-lightbox" aria-labelledby="move-lightbox-caption">
+          <div class="move-lightbox-tools">
+            <button type="button" class="case-topology" data-prev>Previous</button>
+            <button type="button" class="case-topology" data-next>Next</button>
+            <form method="dialog"><button class="case-topology" autofocus>Close</button></form>
+          </div>
+          <img alt="">
+          <p id="move-lightbox-caption" aria-live="polite"></p>
+        </dialog>
+      </section>
+      <section class="case-block" aria-labelledby="fit-test">
+        <h2 id="fit-test">Testing the fit</h2>
+        <p>A short clip showing how a printed piece fits into the grid.</p>
+        <figure class="case-media move-video"><video controls playsinline preload="none" poster="../../media/przeprowadzka-gallery/fit-test-poster.webp" aria-label="Fitting a printed piece into the Przeprowadzka board"><source src="../../media/przeprowadzka-gallery/fit-test.mp4" type="video/mp4"><a href="../../media/przeprowadzka-gallery/fit-test.mp4">Open the clip</a></video></figure>
+      </section>
       <p class="case-next"><a href="../house-of-mirrors/">Next project: House of Mirrors →</a></p>
     </article>
   </main>
+  <script>
+    (() => {
+      const dialog = document.querySelector(".move-lightbox");
+      if (typeof dialog.showModal !== "function") return;
+      const links = [...document.querySelectorAll(".move-gallery a")];
+      const photo = dialog.querySelector("img");
+      const caption = dialog.querySelector("p");
+      let current = 0;
+      let opener;
+      function show(index) {
+        current = (index + links.length) % links.length;
+        const link = links[current];
+        photo.src = link.href;
+        photo.alt = link.querySelector("img").alt;
+        caption.textContent = link.nextElementSibling.textContent + " (" + (current + 1) + "/" + links.length + ")";
+      }
+      links.forEach((link, index) => link.addEventListener("click", event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        opener = link;
+        show(index);
+        dialog.showModal();
+      }));
+      dialog.querySelector("[data-prev]").addEventListener("click", () => show(current - 1));
+      dialog.querySelector("[data-next]").addEventListener("click", () => show(current + 1));
+      dialog.addEventListener("keydown", event => {
+        if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+          event.preventDefault();
+          show(current + (event.key === "ArrowLeft" ? -1 : 1));
+        }
+      });
+      dialog.addEventListener("close", () => opener?.focus());
+    })();
+  </script>
 </body>
 </html>
