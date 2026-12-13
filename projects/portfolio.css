@@ -73,3 +73,11 @@
   .junked-media .case-topology { font-size:.8rem; }
 }
 @media print { .junked-split { display:block; } }
+
+/* Let the introduction flow beneath the gameplay video. */
+.junked-overview { display:flow-root; padding-top:24px; border-top:1px solid var(--portfolio-rule); }
+.junked-overview .case-media { margin:12px 0 16px; }
+@media screen and (min-width:780px) {
+  .junked-overview .case-media { float:right; width:51%; margin:0 0 14px 26px; }
+  .case-article .junked-overview p { max-width:none; }
+}
