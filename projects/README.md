@@ -11,4 +11,4 @@ Put approved screenshots and GIFs in the root `media/` directory, and use a desc
   <figcaption>What this prototype demonstrates.</figcaption>
 </figure>
 ```
-For longer or looping footage, reuse the native video component so the reader can pause it. Student’s Life currently has no playable media in the repository; its card uses a text-only cover rather than referencing a missing clip.
+For longer or looping footage, reuse the native video component so the reader can pause it. The four full articles are Junked, Przeprowadzka, House of Mirrors, and Junker. Student’s Life, Magic Stone, and Campfire VFX are short entries on the homepage; their former article URLs forward to those entries. Junker is a placeholder until the interview.
