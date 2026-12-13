@@ -226,7 +226,6 @@
       backdrop-filter: blur(8px);
     }
     .project-thumb .project-loop { grid-area:1 / 1; width:100%; height:100%; display:block; object-fit:cover; align-self:stretch; pointer-events:none; }
-    .small-project-loop { width:100%; height:auto; max-height:240px; object-fit:contain; }
     .project-loop[hidden] { display:none !important; }
     @media (prefers-reduced-motion: reduce) { .bg,.project-loop { display:none !important; } }
 
@@ -530,7 +529,6 @@
       <div class="card no-print" id="students-life">
         <h3>Student’s Life</h3>
         <p>Card game about balancing university and everyday life, made as a team at the CDV Game Jam. I co-designed the card and resource systems.</p>
-        <video class="project-loop small-project-loop" data-loop-src="media/students-life.mp4" muted loop playsinline preload="none" aria-hidden="true" hidden></video>
       </div>
 
       <div class="card no-print" id="magic-stone">
@@ -668,12 +666,12 @@
     clip.muted = true;
     clip.addEventListener("playing", () => { clip.hidden = reduceLoopMotion.matches; });
     clip.addEventListener("error", () => { clip.hidden = true; });
-    loopObserver.observe(clip.closest(".project-thumb") || clip.closest(".card"));
+    loopObserver.observe(clip.closest(".project-thumb"));
   }
   reduceLoopMotion.addEventListener("change", () => {
     for (const clip of projectLoops) {
       if (reduceLoopMotion.matches) { clip.pause(); clip.hidden = true; }
-      const container = clip.closest(".project-thumb") || clip.closest(".card");
+      const container = clip.closest(".project-thumb");
       loopObserver.unobserve(container);
       loopObserver.observe(container);
     }
