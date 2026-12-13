@@ -30,13 +30,67 @@
         <p>I designed several of the game’s assets and modeled Garbage Leg and Scrappy Sally in Blender, based on Adam Słodczyk’s concept art. I rigged the characters in Mixamo.</p>
         <p><a href="../../#modelsCard">Explore the character models and their topology →</a></p>
       </section>
+      <section class="case-block" aria-labelledby="model-title">
+        <h2 id="model-title">Character models</h2>
+        <p>Drag to rotate. Switch to topology to see the mesh underneath the textures.</p>
+        <div class="case-model-grid">
+          <figure class="case-model" data-wire-src="../../models/scrappy-sally-wire.glb">
+            <model-viewer src="../../models/scrappy-sally.glb" alt="Interactive 3D model of Scrappy Sally" camera-controls touch-action="pan-y" interaction-prompt="none" loading="lazy" environment-image="neutral"></model-viewer>
+            <figcaption><strong>Scrappy Sally</strong><button class="case-topology" type="button" aria-label="Show topology for Scrappy Sally" aria-pressed="false" hidden>Show topology</button></figcaption>
+          </figure>
+          <figure class="case-model" data-wire-src="../../models/garbage-leg-wire.glb">
+            <model-viewer src="../../models/garbage-leg.glb" alt="Interactive 3D model of Garbage Leg" camera-controls touch-action="pan-y" interaction-prompt="none" loading="lazy" environment-image="neutral"></model-viewer>
+            <figcaption><strong>Garbage Leg</strong><button class="case-topology" type="button" aria-label="Show topology for Garbage Leg" aria-pressed="false" hidden>Show topology</button></figcaption>
+          </figure>
+        </div>
+      </section>
       <section class="case-block" aria-labelledby="media-title"><h2 id="media-title">Gameplay</h2><figure class="case-media"><video controls playsinline preload="none" poster="../../media/junked-gameplay-poster.jpg" aria-label="Junked video"><source src="../../media/junked-gameplay.mp4" type="video/mp4"><a href="../../media/junked-gameplay.mp4">Open the video</a></video><figcaption>The camper base, forest exploration and the digging minigame.</figcaption></figure></section>
-      <section class="case-block" aria-labelledby="audio-title"><h2 id="audio-title">Audio</h2><p>I made the soundtrack and organized a recording session with live instruments. I also made sound effects for the game. For one of them, I recorded myself walking on a beach and implemented those footsteps in Unity.</p><div class="case-audio"><figure><figcaption>Live-recorded soundtrack</figcaption><audio controls preload="none" aria-label="Live-recorded soundtrack" src="../../audio/junked-soundtrack.mp3"></audio></figure><figure><figcaption>Metal detector</figcaption><audio controls preload="none" aria-label="Metal detector" src="../../audio/sfx/junked-metal-detector.mp3"></audio></figure><figure><figcaption>Forest footsteps</figcaption><audio controls preload="none" aria-label="Forest footsteps" src="../../audio/sfx/junked-footsteps-leaves.mp3"></audio></figure></div></section>
+      <section class="case-block" aria-labelledby="soundtrack-title">
+        <h2 id="soundtrack-title">Junked soundtrack</h2>
+        <p>I made the music and organized a recording session with live instruments.</p>
+        <div class="case-audio case-soundtrack">
+          <audio controls preload="metadata" aria-label="Play the Junked soundtrack" src="../../audio/junked-soundtrack.mp3"></audio>
+        </div>
+      </section>
+
+      <section class="case-block" aria-labelledby="audio-title">
+        <h2 id="audio-title">Sound effects</h2>
+        <p>I also made sound effects for the game. For one of them, I recorded myself walking on a beach and implemented those footsteps in Unity.</p>
+        <div class="case-audio">
+          <figure><figcaption>Metal detector</figcaption><audio controls preload="none" aria-label="Metal detector" src="../../audio/sfx/junked-metal-detector.mp3"></audio></figure>
+          <figure><figcaption>Forest footsteps</figcaption><audio controls preload="none" aria-label="Forest footsteps" src="../../audio/sfx/junked-footsteps-leaves.mp3"></audio></figure>
+        </div>
+      </section>
       <!-- Add verified process notes, outcomes and credits after the interview.
            For an approved screenshot or GIF, add a .case-media figure with an img
            and a figcaption. Prefer a controllable video for looping footage. -->
       <p class="case-next"><a href="../przeprowadzka/">Next project: Przeprowadzka →</a></p>
     </article>
   </main>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+  <script>
+    customElements.whenDefined("model-viewer").then(() => {
+      for (const figure of document.querySelectorAll(".case-model")) {
+        const viewer = figure.querySelector("model-viewer");
+        const button = figure.querySelector("button");
+        const textured = viewer.getAttribute("src");
+        button.hidden = false;
+        button.addEventListener("click", () => {
+          const wire = button.getAttribute("aria-pressed") !== "true";
+          const orbit = viewer.getCameraOrbit();
+          const target = viewer.getCameraTarget();
+          const fov = viewer.getFieldOfView();
+          viewer.addEventListener("load", () => {
+            viewer.cameraOrbit = orbit.theta + "rad " + orbit.phi + "rad " + orbit.radius + "m";
+            viewer.cameraTarget = target.x + "m " + target.y + "m " + target.z + "m";
+            viewer.fieldOfView = fov + "deg";
+            viewer.jumpCameraToGoal();
+          }, { once: true });
+          viewer.src = wire ? figure.dataset.wireSrc : textured;
+          button.setAttribute("aria-pressed", String(wire));
+        });
+      }
+    });
+  </script>
 </body>
 </html>
