@@ -56,18 +56,18 @@
 @media print { .case-model-grid,.case-soundtrack { display:none !important; } }
 
 /* Junked case study: pair writing with media without changing the other articles. */
-.junked-split { display:grid; grid-template-columns:minmax(0,1fr); gap:18px; padding-top:24px; border-top:1px solid var(--portfolio-rule); }
+.junked-split,.case-audio-split { display:grid; grid-template-columns:minmax(0,1fr); gap:18px; padding-top:24px; border-top:1px solid var(--portfolio-rule); }
 .junked-copy,.junked-media { min-width:0; }
 .junked-media .case-media { margin:0; }
 .junked-copy .junked-hint { font-size:.9rem; }
-.junked-split--audio { margin-top:32px; }
-.junked-split--audio .case-block { margin-top:0; }
+.junked-split--audio,.case-audio-split { margin-top:32px; }
+:is(.junked-split--audio,.case-audio-split) .case-block { margin-top:0; }
 @media screen and (min-width:780px) {
   .junked-split { grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:28px; align-items:start; }
   .junked-split--media-first { grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); }
   .junked-split--media-first .junked-copy { grid-area:1 / 2; }
   .junked-split--media-first .junked-media { grid-area:1 / 1; }
-  .junked-split--audio { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .junked-split--audio,.case-audio-split { grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; align-items:start; }
   .junked-media .case-model-grid { gap:8px; }
   .junked-media model-viewer { height:clamp(220px,30vw,290px); }
   .junked-media .case-topology { font-size:.8rem; }
@@ -75,9 +75,9 @@
 @media print { .junked-split { display:block; } }
 
 /* Let the introduction flow beneath the gameplay video. */
-.junked-overview { display:flow-root; padding-top:24px; border-top:1px solid var(--portfolio-rule); }
-.junked-overview .case-media { margin:12px 0 16px; }
+:is(.junked-overview,.case-overview) { display:flow-root; padding-top:24px; border-top:1px solid var(--portfolio-rule); }
+:is(.junked-overview,.case-overview) .case-media { margin:12px 0 16px; }
 @media screen and (min-width:780px) {
-  .junked-overview .case-media { float:right; width:51%; margin:0 0 14px 26px; }
-  .case-article .junked-overview p { max-width:none; }
+  :is(.junked-overview,.case-overview) .case-media { float:right; width:51%; margin:0 0 14px 26px; }
+  .case-article :is(.junked-overview,.case-overview) p { max-width:none; }
 }
