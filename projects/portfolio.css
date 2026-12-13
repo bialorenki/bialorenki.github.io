@@ -55,3 +55,22 @@
 .case-soundtrack { padding:12px; background:#e2d8c4; }
 @media screen and (max-width:620px) { .case-model-grid { grid-template-columns:1fr; } }
 @media print { .case-model-grid,.case-soundtrack { display:none !important; } }
+
+/* Junked case study: pair writing with media without changing the other articles. */
+.junked-split { display:grid; grid-template-columns:minmax(0,1fr); gap:18px; padding-top:24px; border-top:1px solid var(--portfolio-rule); }
+.junked-copy,.junked-media { min-width:0; }
+.junked-media .case-media { margin:0; }
+.junked-copy .junked-hint { font-size:.9rem; }
+.junked-split--audio { margin-top:32px; }
+.junked-split--audio .case-block { margin-top:0; }
+@media screen and (min-width:780px) {
+  .junked-split { grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:28px; align-items:start; }
+  .junked-split--media-first { grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); }
+  .junked-split--media-first .junked-copy { grid-area:1 / 2; }
+  .junked-split--media-first .junked-media { grid-area:1 / 1; }
+  .junked-split--audio { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .junked-media .case-model-grid { gap:8px; }
+  .junked-media model-viewer { height:clamp(220px,30vw,290px); }
+  .junked-media .case-topology { font-size:.8rem; }
+}
+@media print { .junked-split { display:block; } }

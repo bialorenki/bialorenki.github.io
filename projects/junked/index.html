@@ -20,20 +20,19 @@
         <p class="case-deck">A first-person roguelite where a metal detector turns a patch of forest into a hunt. Each item you dig up changes how you search for the next one.</p>
         <p class="case-role"><strong>My role:</strong> Team lead, music and sound design, gameplay design, 3D modeling and rigging</p>
       </header>
-      <section class="case-block" aria-labelledby="team-title">
-        <h2 id="team-title">Leading the team</h2>
-        <p>I ran our weekly meetings and set up tasks in Jira. I split up the work and helped keep the project within scope. Alongside that, I co-designed the treasure-hunting loop and worked on the Unity build.</p>
+      <section class="case-block junked-split" aria-labelledby="team-title">
+        <div class="junked-copy"><h2 id="team-title">Leading the team</h2>
+        <p>I ran our weekly meetings and set up tasks in Jira. I split up the work and helped keep the project within scope. Alongside that, I co-designed the treasure-hunting loop and worked on the Unity build.</p></div>
+        <div class="junked-media" id="media-title"><figure class="case-media"><video controls playsinline preload="none" poster="../../media/junked-gameplay-poster.jpg" aria-label="Junked video"><source src="../../media/junked-gameplay.mp4" type="video/mp4"><a href="../../media/junked-gameplay.mp4">Open the video</a></video><figcaption>The camper base, forest exploration and the digging minigame.</figcaption></figure></div>
       </section>
 
-      <section class="case-block" aria-labelledby="character-title">
-        <h2 id="character-title">Characters &amp; assets</h2>
+      <section class="case-block junked-split junked-split--media-first" aria-labelledby="character-title">
+        <div class="junked-copy"><h2 id="character-title">Characters &amp; assets</h2>
         <p>I designed several of the game’s assets and modeled Garbage Leg and Scrappy Sally in Blender, based on Adam Słodczyk’s concept art. I rigged both characters in Mixamo and implemented them in Unity.</p>
         <p><a href="../../#modelsCard">Explore the character models and their topology →</a></p>
-      </section>
-      <section class="case-block" aria-labelledby="model-title">
-        <h2 id="model-title">Character models</h2>
-        <p>Drag to rotate. Switch to topology to see the mesh underneath the textures.</p>
-        <div class="case-model-grid">
+          <p class="junked-hint">Drag the models to rotate. Switch to topology to see the mesh underneath the textures.</p>
+        </div>
+        <div class="junked-media" id="model-title" aria-label="Interactive character models"><div class="case-model-grid">
           <figure class="case-model" data-wire-src="../../models/scrappy-sally-wire.glb">
             <model-viewer src="../../models/scrappy-sally.glb" alt="Interactive 3D model of Scrappy Sally" camera-controls touch-action="pan-y" interaction-prompt="none" loading="lazy" environment-image="neutral"></model-viewer>
             <figcaption><strong>Scrappy Sally</strong><button class="case-topology" type="button" aria-label="Show topology for Scrappy Sally" aria-pressed="false" hidden>Show topology</button></figcaption>
@@ -42,18 +41,18 @@
             <model-viewer src="../../models/garbage-leg.glb" alt="Interactive 3D model of Garbage Leg" camera-controls touch-action="pan-y" interaction-prompt="none" loading="lazy" environment-image="neutral"></model-viewer>
             <figcaption><strong>Garbage Leg</strong><button class="case-topology" type="button" aria-label="Show topology for Garbage Leg" aria-pressed="false" hidden>Show topology</button></figcaption>
           </figure>
-        </div>
+        </div></div>
       </section>
-      <section class="case-block" aria-labelledby="media-title"><h2 id="media-title">Gameplay</h2><figure class="case-media"><video controls playsinline preload="none" poster="../../media/junked-gameplay-poster.jpg" aria-label="Junked video"><source src="../../media/junked-gameplay.mp4" type="video/mp4"><a href="../../media/junked-gameplay.mp4">Open the video</a></video><figcaption>The camper base, forest exploration and the digging minigame.</figcaption></figure></section>
-      <section class="case-block" aria-labelledby="soundtrack-title">
+
+      <div class="junked-split junked-split--audio">
+        <section class="case-block" aria-labelledby="soundtrack-title">
         <h2 id="soundtrack-title">Junked soundtrack</h2>
         <p>I made the music and organized a recording session with live instruments.</p>
         <div class="case-audio case-soundtrack">
           <audio controls preload="metadata" aria-label="Play the Junked soundtrack" src="../../audio/junked-soundtrack.mp3"></audio>
         </div>
       </section>
-
-      <section class="case-block" aria-labelledby="audio-title">
+        <section class="case-block" aria-labelledby="audio-title">
         <h2 id="audio-title">Sound effects</h2>
         <p>I made sound effects for the game and used FMOD to implement the UI sounds. For one of them, I recorded myself walking on a beach and implemented those footsteps in Unity.</p>
         <div class="case-audio">
@@ -61,6 +60,8 @@
           <figure><figcaption>Forest footsteps</figcaption><audio controls preload="none" aria-label="Forest footsteps" src="../../audio/sfx/junked-footsteps-leaves.mp3"></audio></figure>
         </div>
       </section>
+      </div>
+
       <!-- Add verified process notes, outcomes and credits after the interview.
            For an approved screenshot or GIF, add a .case-media figure with an img
            and a figcaption. Prefer a controllable video for looping footage. -->
