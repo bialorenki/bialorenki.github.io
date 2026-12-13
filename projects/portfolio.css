@@ -52,7 +52,6 @@
 .case-topology { font:inherit; border:1px solid var(--portfolio-accent); padding:5px 8px; background:var(--portfolio-paper); color:var(--portfolio-accent); cursor:pointer; }
 .case-topology[aria-pressed="true"] { background:var(--portfolio-accent); color:#fff; }
 .case-topology:focus-visible { outline:2px solid var(--portfolio-accent); outline-offset:3px; }
-.case-soundtrack { padding:12px; background:#e2d8c4; }
 @media screen and (max-width:620px) { .case-model-grid { grid-template-columns:1fr; } }
 @media print { .case-model-grid,.case-soundtrack { display:none !important; } }
 
