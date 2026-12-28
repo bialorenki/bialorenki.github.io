@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="projects/portfolio.css?v=expertise">
+  <link rel="stylesheet" href="projects/portfolio.css?v=design">
   <title>Jarosław Domagała, game producer</title>
   <meta name="description" content="CV of Jarosław Domagała – Game Producer with a background in audio, game design, 3D and product / UI-UX.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -504,8 +504,71 @@
           </ul>
         </div>
       </article>
+
+      <div class="xp-more no-print">
+        <button class="xp-toggle" type="button" id="xp-open" aria-expanded="false" aria-controls="graphic-design">See extended info</button>
+        <span>My graphic design and DTP career, with selected work</span>
+      </div>
+      <div class="print-only xp-print">
+        <h3>Earlier in graphic design and DTP</h3>
+        <ul><li><b>Space of Ad</b>, DTP graphic designer, 2020 – 2025</li><li><b>Synergia Agency</b>, DTP graphic designer, 2020 – 2021</li><li><b>Laboprint</b>, DTP specialist, 2018 – 2019</li><li><b>LektorKlett</b>, Photo editor, junior graphic designer, content developer, 2013 – 2015</li><li><b>Internships</b>, Laboprint and Just, 2010 – 2012</li></ul>
+      </div>
     </section>
   </div>
+
+  <!-- ============ GRAFIKA / DTP – rozwijane przyciskiem w Experience ============ -->
+  <section class="box design-cv no-print" id="graphic-design" aria-labelledby="design-heading" tabindex="-1" hidden>
+    <h2 id="design-heading">Graphic design and DTP</h2>
+    <p class="design-intro">I trained as a digital graphic processes technician and have worked with print and graphic design since 2010: in a printing house, in agencies and in educational publishing.</p>
+    <div class="design-jobs">
+      <article>
+        <h3>Space of Ad</h3>
+        <p class="sub">DTP graphic designer</p>
+        <p class="meta">2020 – 2025</p>
+        <ul><li>Prepared labels, packaging, posters, leaflets and billboards for print</li><li>Built a system from scratch that automates Google Ads product banners with Data Merge</li><li>Laid out folders, leaflets and marketing newsletters</li></ul>
+      </article>
+      <article>
+        <h3>Synergia Agency</h3>
+        <p class="sub">DTP graphic designer</p>
+        <p class="meta">2020 – 2021</p>
+        <ul><li>Prepared point-of-sale materials, leaflets and labels for print</li><li>Laid out publications and made proofs and mock-ups</li><li>Produced serial documents with Data Merge in InDesign</li></ul>
+      </article>
+      <article>
+        <h3>Laboprint</h3>
+        <p class="sub">DTP specialist</p>
+        <p class="meta">2018 – 2019</p>
+        <ul><li>Prepared and ripped files for print</li><li>Prepared and ordered polymer plates and die cuts</li><li>Adapted designs to customers’ requests</li></ul>
+      </article>
+      <article>
+        <h3>Make my mind</h3>
+        <p class="sub">Co-owner and graphic designer</p>
+        <p class="meta">2016 – 2018</p>
+        <ul><li>Designed offers, presentations, job ads and social media graphics</li><li>Built a semi-automatic template system with Data Merge in InDesign</li></ul>
+      </article>
+      <article>
+        <h3>LektorKlett</h3>
+        <p class="sub">Photo editor, junior graphic designer, content developer</p>
+        <p class="meta">2013 – 2015</p>
+        <ul><li>Designed layouts for interactive versions of textbooks</li><li>Managed a small team producing them</li><li>Chose photos and designed graphics for printed textbooks</li></ul>
+      </article>
+      <article>
+        <h3>Internships</h3>
+        <p class="sub">Laboprint and Just</p>
+        <p class="meta">2010 – 2012</p>
+        <ul><li>Over 160 hours in a large-format printing house</li><li>Four months at the Just advertising agency</li></ul>
+      </article>
+    </div>
+    <h3 class="design-sub">Selected work</h3>
+    <div class="design-gallery">
+        <figure><img src="media/design/space-rave-logo.webp" alt="Space Rave logo with an astronaut helmet" width="960" height="640" loading="lazy" decoding="async"><figcaption>Space Rave, event logo</figcaption></figure>
+        <figure><img src="media/design/space-rave-countdown.webp" alt="Space Rave countdown graphic with the number 81" width="960" height="640" loading="lazy" decoding="async"><figcaption>Space Rave, social media countdown</figcaption></figure>
+        <figure><img src="media/design/hemp-ion-logo.webp" alt="Hemp-ion logo on a white and green background" width="960" height="640" loading="lazy" decoding="async"><figcaption>Hemp-ion, logo</figcaption></figure>
+        <figure><img src="media/design/hemp-ion-shop.webp" alt="Hemp-ion online shop page with plant illustrations" width="960" height="640" loading="lazy" decoding="async"><figcaption>Hemp-ion, online shop design</figcaption></figure>
+        <figure><img src="media/design/badz-bardziej-print.webp" alt="Folders with the Bądź Bardziej logo on a magenta background" width="960" height="640" loading="lazy" decoding="async"><figcaption>Bądź Bardziej, logo and workshop materials</figcaption></figure>
+        <figure><img src="media/design/ats-screen.webp" alt="Table of recruitment projects with color-coded candidate statuses" width="960" height="640" loading="lazy" decoding="async"><figcaption>Make my mind, recruitment system (ATS) screen</figcaption></figure>
+    </div>
+    <button class="xp-toggle" type="button" data-xp-close>Hide extended info</button>
+  </section>
 
   <!-- ============ ACTIVITIES ============ -->
   <section class="box activities" id="studio">
@@ -773,6 +836,23 @@
   // jeśli został tylko jeden odtwarzacz, niech zajmie całą szerokość
   const players = document.querySelectorAll("#musicCard, #sfxCard");
   if (players.length === 1) players[0].classList.replace("half", "full");
+
+  // „See extended info”: rozwijana historia pracy w grafice (działa też link #graphic-design)
+  const xpBtn = document.getElementById("xp-open"), xpBox = document.getElementById("graphic-design");
+  function setXp(open, move) {
+    xpBox.hidden = !open;
+    xpBtn.setAttribute("aria-expanded", open);
+    xpBtn.textContent = open ? "Hide extended info" : "See extended info";
+    if (!move) return;
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    (open ? xpBox : xpBtn).focus({ preventScroll: true });
+    (open ? xpBox : xpBtn).scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: open ? "start" : "center" });
+  }
+  xpBtn.onclick = () => setXp(xpBox.hidden, xpBox.hidden);
+  xpBox.querySelector("[data-xp-close]").onclick = () => setXp(false, true);
+  const xpFromHash = () => location.hash === "#graphic-design" && setXp(true, true);
+  window.addEventListener("hashchange", xpFromHash);
+  xpFromHash();
 </script>
 </body>
 </html>

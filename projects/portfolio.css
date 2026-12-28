@@ -42,6 +42,29 @@
 @media screen and (max-width:760px) { .project-list { grid-template-columns:minmax(0,1fr); } .expertise { padding:24px 22px; } }
 @media screen and (max-width:480px) { .expertise ul { grid-template-columns:minmax(0,1fr); gap:20px; } }
 
+/* Rozwijane doświadczenie w grafice */
+.xp-more { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; margin-top:24px; font-size:14.5px; color:var(--copy); }
+.xp-toggle { font:700 15px/1.2 inherit; font-family:inherit; background:var(--navy); color:var(--paper); border:0; border-radius:2px; padding:12px 20px; cursor:pointer; }
+.xp-toggle:hover { background:var(--ink); }
+.design-cv { grid-column:1 / -1; scroll-margin-top:12px; }
+.design-cv:focus { outline:none; }
+.design-cv[hidden] { display:none; }
+.design-intro { color:var(--copy); max-width:64ch; }
+.design-jobs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px 32px; margin:26px 0 34px; }
+.design-jobs h3,.design-sub { font:400 20px/1.25 var(--display); color:var(--ink); }
+.design-jobs .sub { color:var(--navy); font-size:14.5px; line-height:1.4; margin-top:3px; }
+.design-jobs .meta { color:var(--copy); font-size:13.5px; margin-bottom:8px; }
+.design-jobs ul { padding-left:18px; color:var(--copy); font-size:15px; line-height:1.5; }
+.design-jobs li + li { margin-top:4px; }
+.design-jobs li::marker { color:var(--navy); }
+.design-gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin:14px 0 26px; }
+.design-gallery figure { margin:0; }
+.design-gallery img { display:block; width:100%; height:auto; border-radius:2px; }
+.design-gallery figcaption { margin-top:6px; font-size:13.5px; color:var(--copy); }
+@media screen and (max-width:900px) { .design-jobs,.design-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media screen and (max-width:760px) { .design-cv { order:1; } }
+@media screen and (max-width:480px) { .design-jobs { grid-template-columns:minmax(0,1fr); } .design-gallery { gap:12px; } }
+
 /* Układ CV na ekranie: Skills na całą szerokość, niżej języki i edukacja obok doświadczenia */
 @media screen and (min-width:761px) {
   .cv .left { display:contents; }
@@ -51,7 +74,7 @@
   .skills-box .skill-group { margin:0 !important; }
   .lang-box { grid-column:1; grid-row:5; } .edu-box { grid-column:1; grid-row:6; }
   .cv > .right { grid-column:2; grid-row:5 / span 2; } .cv > .right > .box { flex:1; }
-  .cv > .activities { grid-row:7; } .cv > footer { grid-row:8; }
+  .cv > .design-cv { grid-row:7; } .cv > .activities { grid-row:8; } .cv > footer { grid-row:9; }
 }
 
 /* ========== PODSTRONY PROJEKTÓW ========== */
@@ -175,6 +198,9 @@
   .cv .project-kicker,.cv .project-intro { font-size:9.7px; line-height:1.35; margin-top:1px; }
   .cv .project-role { margin-top:3px; gap:3px; }
   .cv .project-role li { background:#e6e8f6; color:#1d2ca8; font-size:8.5px; padding:0 5px; }
+  .cv .xp-print { margin-top:9px; padding-top:7px; border-top:1px solid #cfcfcf; }
+  .cv .xp-print h3 { font:400 12.5px/1.25 var(--display); margin-bottom:3px; }
+  .cv .xp-print ul { padding-left:18px; color:#222; }
   .case-page { background:#fff; font-size:10.5pt; }
   .case-shell { width:100%; margin:0; }
   .case-nav,.next,.shot video,.tracks-list,.case-model-grid,.model-tools { display:none !important; }
