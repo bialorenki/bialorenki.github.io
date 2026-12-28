@@ -1,5 +1,5 @@
 /* Podpisy zdjęć: krój Handjet na granatowej apli.
-   Zdjęcia: apla leży na kadrze. Wideo i dłuższe legendy: apla pod spodem, żeby nic nie zasłaniać. */
+   Zdjęcia: apla leży na kadrze. Wideo, dłuższe legendy i prace graficzne: apla pod spodem, żeby nic nie zasłaniać. */
 .shot,.move-gallery figure,.design-gallery figure { position:relative; }
 .pair { align-items:start; }
 .shot figcaption,.move-gallery figure figcaption,.design-gallery figure figcaption {
@@ -9,7 +9,7 @@
   pointer-events:none;
 }
 .move-gallery figure figcaption,.design-gallery figure figcaption { font-size:21px; bottom:10px; padding:3px 11px 5px; }
-.shot:has(video) figcaption,.shot.legend figcaption { position:static; max-width:100%; }
+.shot:has(video) figcaption,.shot.legend figcaption,.design-gallery figure figcaption { position:static; max-width:100%; }
 @media screen and (max-width:540px) {
   .shot figcaption { font-size:21px; }
   .move-gallery figure figcaption,.design-gallery figure figcaption { font-size:18px; padding:2px 8px 4px; bottom:6px; }
