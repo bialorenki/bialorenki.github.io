@@ -257,6 +257,12 @@
       .models { flex-direction: row; flex-wrap: wrap; }
     }
 
+    /* Obszary eksperckie: nagłówek sekcji wyraźnie większy od nazw obszarów */
+    @media screen {
+      .expertise h2 { font-size: clamp(32px, 4vw, 42px); margin-bottom: 26px; }
+      .expertise h3 { font-size: 20px; }
+    }
+
     /* ===== WYDRUK / PDF ===== */
     @page { size: A4; margin: 10mm; }
     @media print {
@@ -348,7 +354,7 @@
     <ul>
       <li><h3>Production</h3><p>Led a six-person team for a year on <a href="projects/junked/#production">Junked</a>. At MK Group I lead an app from idea to working product.</p></li>
       <li><h3>Audio</h3><p>Music, sound effects and voice direction for <a href="projects/house-of-mirrors/#audio">House of Mirrors</a> and <a href="projects/junked/#audio">Junked</a>.</p></li>
-      <li><h3>Game and level design</h3><p>Concept and level for <a href="projects/house-of-mirrors/#level-design">House of Mirrors</a>. Co-designed <a href="projects/przeprowadzka/#design">a board game</a> that won 2nd place at CDV.</p></li>
+      <li><h3>Game &amp; level design</h3><p>Concept and level for <a href="projects/house-of-mirrors/#level-design">House of Mirrors</a>. Co-designed <a href="projects/przeprowadzka/#design">a board game</a> that won 2nd place at CDV.</p></li>
       <li><h3>3D</h3><p>Characters for <a href="projects/junked/#characters">Junked</a>, printed game pieces, sculpts and VFX. <span class="no-print"><a href="#modelsCard">Turn the models around</a>.</span></p></li>
     </ul>
   </section>
