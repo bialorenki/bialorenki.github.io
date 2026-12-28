@@ -4,46 +4,94 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Przeprowadzka | Jarosław Domagała</title>
-  <meta name="description" content="A board game about moving house where bubble wrap is money and the first player to fill their board with furniture wins. The project took second place in CDV’s board game competition jury awards.">
+  <meta name="description" content="A board game about moving house, where bubble wrap is money and the first full board wins.">
+  <meta property="og:title" content="Przeprowadzka | Jarosław Domagała">
+  <meta property="og:description" content="A board game about moving house, where bubble wrap is money and the first full board wins.">
+  <meta property="og:image" content="https://bialorenki.github.io/media/przeprowadzka-hero.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Young+Serif&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../portfolio.css">
+  <link rel="stylesheet" href="../portfolio.css?v=expertise">
   <style>
     .move-gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
     .move-gallery figure { margin:0; }
-    .move-gallery a { display:block; aspect-ratio:4/3; background:var(--portfolio-bg); }
+    .move-gallery a { display:block; aspect-ratio:4/3; background:var(--sand); }
     .move-gallery img { width:100%; height:100%; object-fit:cover; display:block; }
     .move-gallery figure:last-child img { object-fit:contain; }
-    .move-gallery figcaption { margin-top:5px; font-size:.9rem; color:var(--portfolio-body); }
-    .move-lightbox { width:min(94vw,900px); max-height:94vh; padding:14px; background:var(--portfolio-paper); color:var(--portfolio-ink); border:1px solid var(--portfolio-rule); }
+    .move-gallery figcaption { margin-top:5px; font-size:.9rem; color:var(--copy); }
+    .move-lightbox { width:min(94vw,900px); max-height:94vh; padding:14px; background:var(--paper); color:var(--ink); border:1px solid var(--rule); }
     .move-lightbox::backdrop { background:#151426cc; }
     .move-lightbox-tools { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
     .move-lightbox-tools form { margin-left:auto; }
     .move-lightbox img { width:100%; height:auto; max-height:70vh; object-fit:contain; display:block; }
     .move-lightbox p { margin:8px 0 0; }
-    .move-video { max-width:320px; }
     @media (max-width:620px) { .move-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } }
   </style>
 </head>
 <body class="case-page">
   <main class="case-shell">
     <nav class="case-nav" aria-label="Portfolio navigation"><a href="../../#projects">← All projects</a><a href="../../">Jarosław Domagała</a></nav>
-    <article class="case-article" aria-labelledby="project-title">
-      <header>
-        <p class="case-meta">2024 · Team project · Board game</p>
-        <h1 id="project-title">Przeprowadzka</h1>
-        <p class="case-deck">A board game about moving house where bubble wrap is money and the first player to fill their board with furniture wins. The project took second place in CDV’s board game competition jury awards.</p>
-        <p class="case-role"><strong>My role:</strong> Board and piece design, print production and gameplay design</p>
-      </header>
-      <section class="case-block" aria-labelledby="how-to-play"><h2 id="how-to-play">How it plays</h2><p>Players spend bubble wrap to buy furniture pieces, then fit them onto their own boards. There are also special cards. The first player to fill their board with furniture wins.</p></section>
-      <section class="case-block"><h2>What I worked on</h2><p>I designed the board and built a modular furniture system in Blender with Geometry Nodes. I could adjust the pieces without rebuilding each model from scratch. When I 3D-printed them, they fit the board as intended.</p><p>I also prepared the production files and took the board and cards to print. Adam Słodczyk designed and illustrated the cards; we designed the gameplay as a team.</p></section>
-      <section class="case-block" aria-labelledby="media-title">
-        <h2 id="media-title">From model to tabletop</h2>
-        <p>Click a photo to take a closer look at the prototype and its 3D-printed parts.</p>
+    <article aria-labelledby="project-title">
+      <img class="hero-shot" src="../../media/przeprowadzka-hero.webp" alt="The Przeprowadzka prototype: colorful furniture pieces fitted onto white grid boards" fetchpriority="high">
+      <div class="hero-info">
+        <header class="hero-plate">
+          <h1 id="project-title">Przeprowadzka</h1>
+          <p>A board game about moving house, where bubble wrap is money and the first full board wins.</p>
+        </header>
+        <dl class="facts">
+        <dt>Year</dt><dd>2024</dd>
+        <dt>Result</dt><dd>2nd place, jury award, CDV board game competition</dd>
+        <dt>Team</dt><dd>CDV team project</dd>
+        <dt>Genre</dt><dd>Board game</dd>
+        <dt>Tools</dt><dd>Blender, Geometry Nodes, 3D printing</dd>
+        </dl>
+      </div>
+
+      <section class="glance" aria-labelledby="glance-title">
+        <h2 id="glance-title">What I did</h2>
+        <ul>
+          <li><a href="#pieces"><strong>Board and pieces</strong>Designed a modular furniture system and 3D-printed it.</a></li>
+          <li><a href="#design"><strong>Game design</strong>Co-designed the gameplay with the team.</a></li>
+          <li><a href="#production"><strong>Print production</strong>Took the board, pieces and cards from files to a finished game.</a></li>
+        </ul>
+      </section>
+
+      <section class="area" id="pieces" aria-labelledby="pieces-title">
+        <div class="split">
+          <div>
+            <h2 id="pieces-title">Board and pieces</h2>
+            <ul class="did">
+              <li>Designed the board and the furniture pieces</li>
+              <li>Built a modular furniture system in Blender with Geometry Nodes</li>
+              <li>3D-printed the pieces, and they fit the board as intended</li>
+            </ul>
+            <div class="why"><h3>Why a modular system</h3><p>Every piece has to fit the same grid. With Geometry Nodes I could adjust the furniture without rebuilding each model from scratch.</p></div>
+          </div>
+          <div class="pair"><figure class="shot"><img src="../../media/przeprowadzka-gallery/furniture.webp" alt="Close-up of colorful 3D-printed furniture pieces on a white grid" width="900" height="1200" loading="lazy"><figcaption>Printed furniture on the board.</figcaption></figure>
+          <figure class="shot"><video controls playsinline preload="none" poster="../../media/przeprowadzka-gallery/fit-test-poster.webp" aria-label="Fitting a printed piece into the Przeprowadzka board"><source src="../../media/przeprowadzka-gallery/fit-test.mp4" type="video/mp4"><a href="../../media/przeprowadzka-gallery/fit-test.mp4">Open the clip</a></video><figcaption>Testing how a printed piece fits the grid.</figcaption></figure></div>
+        </div>
+      </section>
+
+      <section class="area" id="design" aria-labelledby="design-title">
+        <h2 id="design-title">Game design</h2>
+        <div class="split even">
+          <ul class="did">
+            <li>Designed the gameplay together with the team</li>
+            <li>The project took second place in the jury awards of CDV’s board game competition</li>
+          </ul>
+          <div class="why"><h3>How it plays</h3><p>Bubble wrap is money. You spend it on furniture and fit the pieces onto your own board, with special cards along the way. The first player to fill their board wins.</p></div>
+        </div>
+      </section>
+
+      <section class="area" id="production" aria-labelledby="production-title">
+        <h2 id="production-title">Print production</h2>
+        <ul class="did">
+          <li>Prepared the production files and took the board and cards to print</li>
+          <li>Printed the furniture, player boards and bubble-wrap tokens in 3D</li>
+        </ul>
+        <p class="credit" style="margin-bottom:22px">Cards designed and illustrated by Adam Słodczyk.</p>
         <div class="move-gallery">
           <figure><a href="../../media/przeprowadzka-gallery/prototype.webp"><img src="../../media/przeprowadzka-gallery/prototype.webp" alt="The prototype laid out on a table, with colorful furniture on white grid boards" loading="lazy" decoding="async"></a><figcaption>Assembled prototype</figcaption></figure>
-          <figure><a href="../../media/przeprowadzka-gallery/furniture.webp"><img src="../../media/przeprowadzka-gallery/furniture.webp" alt="Close-up of colorful 3D-printed furniture pieces on a white grid" loading="lazy" decoding="async"></a><figcaption>Furniture on the board</figcaption></figure>
           <figure><a href="../../media/przeprowadzka-gallery/boxed-pieces.webp"><img src="../../media/przeprowadzka-gallery/boxed-pieces.webp" alt="A box filled with boards and colorful 3D-printed pieces" loading="lazy" decoding="async"></a><figcaption>Pieces packed in the box</figcaption></figure>
           <figure><a href="../../media/przeprowadzka-gallery/furniture-print.webp"><img src="../../media/przeprowadzka-gallery/furniture-print.webp" alt="Gray furniture pieces on the printer’s build plate" loading="lazy" decoding="async"></a><figcaption>Freshly printed furniture</figcaption></figure>
           <figure><a href="../../media/przeprowadzka-gallery/board-print.webp"><img src="../../media/przeprowadzka-gallery/board-print.webp" alt="White grid boards sitting on the printer’s build plate" loading="lazy" decoding="async"></a><figcaption>Printing the player boards</figcaption></figure>
@@ -60,12 +108,8 @@
           <p id="move-lightbox-caption" aria-live="polite"></p>
         </dialog>
       </section>
-      <section class="case-block" aria-labelledby="fit-test">
-        <h2 id="fit-test">Testing the fit</h2>
-        <p>A short clip showing how a printed piece fits into the grid.</p>
-        <figure class="case-media move-video"><video controls playsinline preload="none" poster="../../media/przeprowadzka-gallery/fit-test-poster.webp" aria-label="Fitting a printed piece into the Przeprowadzka board"><source src="../../media/przeprowadzka-gallery/fit-test.mp4" type="video/mp4"><a href="../../media/przeprowadzka-gallery/fit-test.mp4">Open the clip</a></video></figure>
-      </section>
-      <p class="case-next"><a href="../house-of-mirrors/">Next project: House of Mirrors →</a></p>
+
+      <a class="next" href="../junked/"><img src="../../media/junked-hero.webp" alt="" loading="lazy"><span>Next project<strong>Junked</strong></span></a>
     </article>
   </main>
   <script>

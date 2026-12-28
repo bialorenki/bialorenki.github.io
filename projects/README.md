@@ -12,3 +12,7 @@ Put approved screenshots and GIFs in the root `media/` directory, and use a desc
 </figure>
 ```
 For longer or looping footage, reuse the native video component so the reader can pause it. The three full articles are Junked, Przeprowadzka and House of Mirrors. Student’s Life, Magic Stone, and Campfire VFX are short entries on the homepage; their former article URLs forward to those entries.
+
+## Page layout
+
+Every full article follows the same order: hero screenshot, title plate with facts, "What I did" tiles that link to sections, then one section per area of expertise. Each section lists the work and has a short "Why" box. Only publish a "Why" that the author has confirmed or that comes from project documentation. The areas match the "What I'm good at" band and the role tags on the homepage.

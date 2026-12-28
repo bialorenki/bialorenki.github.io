@@ -4,41 +4,93 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Junked | Jarosław Domagała</title>
-  <meta name="description" content="A first-person roguelite where a metal detector turns a patch of forest into a hunt. Each item you dig up changes how you search for the next one.">
+  <meta name="description" content="A first-person roguelite where a metal detector turns a patch of forest into a treasure hunt.">
+  <meta property="og:title" content="Junked | Jarosław Domagała">
+  <meta property="og:description" content="A first-person roguelite where a metal detector turns a patch of forest into a treasure hunt.">
+  <meta property="og:image" content="https://bialorenki.github.io/media/junked-hero.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Young+Serif&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../portfolio.css?v=junked-wrap">
+  <link rel="stylesheet" href="../portfolio.css?v=expertise">
 </head>
 <body class="case-page">
   <main class="case-shell">
     <nav class="case-nav" aria-label="Portfolio navigation"><a href="../../#projects">← All projects</a><a href="../../">Jarosław Domagała</a></nav>
-    <article class="case-article" aria-labelledby="project-title">
-      <header>
-        <p class="case-meta">2025 · Team project · First-person roguelite</p>
-        <h1 id="project-title">Junked</h1>
-        <p class="case-deck">A first-person roguelite where a metal detector turns a patch of forest into a hunt. Each item you dig up changes how you search for the next one.</p>
-        <p class="case-role"><strong>My role:</strong> Team lead, music and sound design, gameplay design, 3D modeling and rigging</p>
-      </header>
-      <section class="case-block junked-overview" aria-labelledby="project-overview">
-        <h2 id="project-overview">The project</h2>
-        <figure class="case-media" id="media-title"><video controls playsinline preload="none" poster="../../media/junked-gameplay-poster.jpg" aria-label="Junked video"><source src="../../media/junked-gameplay.mp4" type="video/mp4"><a href="../../media/junked-gameplay.mp4">Open the video</a></video><figcaption>The camper base, forest exploration and the digging minigame.</figcaption></figure>
-        <p>We built Junked over a year as a six-person student team at Collegium Da Vinci.</p>
-        <p>The team initially planned a story-driven game along the lines of <em>Schedule I</em>. I’d been advocating for a roguelite from the start. As the scope grew beyond what we could finish in a year, we dropped the larger storyline and made the map smaller. We built the game around a short, repeatable loop.</p>
-        <p>With a camper as their base, players explore the forest with a metal detector. A signal leads them to something buried, and a short digging minigame reveals what they’ve found. Each find gives them a power-up that makes the next search more effective.</p>
-        <p>At the end of each day, the campground owner comes to collect rent. If you can pay, you get another day to search. If you’re short on cash, the run ends.</p>
-        <h2 id="team-title">Leading the team</h2>
-        <p>I ran our weekly meetings and set up tasks in Jira. I split up the work and helped keep the project within scope. Alongside that, I co-designed the treasure-hunting loop and worked on the Unity build.</p>
+    <article aria-labelledby="project-title">
+      <img class="hero-shot" src="../../media/junked-hero.webp" alt="A wooden pier and a red boat on a forest lake in Junked" fetchpriority="high">
+      <div class="hero-info">
+        <header class="hero-plate">
+          <h1 id="project-title">Junked</h1>
+          <p>A first-person roguelite where a metal detector turns a patch of forest into a treasure hunt.</p>
+        </header>
+        <dl class="facts">
+        <dt>Year</dt><dd>2025</dd>
+        <dt>Team</dt><dd>Six students, led by me</dd>
+        <dt>Time</dt><dd>One year</dd>
+        <dt>Genre</dt><dd>First-person roguelite</dd>
+        <dt>Engine</dt><dd>Unity, FMOD</dd>
+        <dt>Tools</dt><dd>Blender, Mixamo, Jira</dd>
+        </dl>
+      </div>
+
+      <section class="glance" aria-labelledby="glance-title">
+        <h2 id="glance-title">What I did</h2>
+        <ul>
+          <li><a href="#production"><strong>Production</strong>Led a six-person team for a year and kept the scope realistic.</a></li>
+          <li><a href="#game-design"><strong>Game design</strong>Pushed for a roguelite and co-designed its core loop.</a></li>
+          <li><a href="#characters"><strong>Characters and 3D</strong>Modeled, retopologized and rigged both main characters.</a></li>
+          <li><a href="#audio"><strong>Music and sound</strong>Made the music and sound effects, and ran a live recording session.</a></li>
+        </ul>
       </section>
 
-      <section class="case-block junked-split junked-split--media-first" aria-labelledby="character-title">
-        <div class="junked-copy"><h2 id="character-title">Characters &amp; assets</h2>
-        <p>I designed several of the game’s assets and modeled Garbage Leg and Scrappy Sally in Blender, based on Adam Słodczyk’s concept art. I rigged both characters in Mixamo and implemented them in Unity.</p>
-        <p><a href="../../#modelsCard">Explore the character models and their topology →</a></p>
-          <p class="junked-hint">Drag the models to rotate. Switch to topology to see the mesh underneath the textures.</p>
-          <button class="case-topology" id="junked-spin" type="button" aria-controls="model-title" hidden>Pause auto-rotation</button>
+      <section class="area split flip" aria-labelledby="game">
+        <div>
+          <h2 id="game">The game</h2>
+          <p>You live in a camper and search the forest with a metal detector. A signal leads you to something buried, and a short digging minigame decides what you get for it.</p>
+          <p>Each find gives you a power-up for the next search. At the end of the day the campground owner comes for the rent. Pay it and you get another day. If you’re short, the run ends.</p>
         </div>
-        <div class="junked-media" id="model-title" aria-label="Interactive character models"><div class="case-model-grid">
+        <figure class="shot"><video controls playsinline preload="none" poster="../../media/junked-gameplay-poster.jpg" aria-label="Gameplay with our soundtrack: the camper, the forest and the digging minigame."><source src="../../media/junked-gameplay.mp4" type="video/mp4"><a href="../../media/junked-gameplay.mp4">Open the video</a></video><figcaption>Gameplay with our soundtrack: the camper, the forest and the digging minigame.</figcaption></figure>
+      </section>
+
+      <section class="area" id="production" aria-labelledby="production-title">
+        <h2 id="production-title">Production</h2>
+        <div class="split even">
+          <ul class="did">
+            <li>Led a six-person student team for a year</li>
+            <li>Ran the weekly meetings and set up tasks in Jira</li>
+            <li>Split up the work and helped keep the project within scope</li>
+          </ul>
+          <div class="why"><h3>Why we cut the scope</h3><p>The team first planned a story-driven game along the lines of <em>Schedule I</em>. It grew beyond what six people could finish in a year, so we dropped the larger storyline, made the map smaller and built the game around a short, repeatable loop.</p></div>
+        </div>
+      </section>
+
+      <section class="area split" id="game-design" aria-labelledby="design-title">
+        <div>
+          <h2 id="design-title">Game design</h2>
+          <ul class="did">
+            <li>Argued for a roguelite from the start, which is where the project ended up</li>
+            <li>Co-designed the treasure-hunting loop</li>
+            <li>Worked on the Unity build</li>
+          </ul>
+          <div class="why"><h3>Why a roguelite</h3><p>A loop of searching, digging and paying rent can be repeated without new story content. The rent puts a deadline on every day, and each power-up changes how you play the next one.</p></div>
+        </div>
+        <figure class="shot"><img src="../../media/junked-digging.webp" alt="The digging minigame: a card titled Excavation in progress with moving markers, progress and item value" width="1280" height="720" loading="lazy"><figcaption>The digging minigame. Wrong hits lower the value of the find.</figcaption></figure>
+      </section>
+
+      <section class="area" id="characters" aria-labelledby="characters-title">
+        <div class="split flip">
+          <div>
+            <h2 id="characters-title">Characters and 3D</h2>
+            <ul class="did">
+              <li>Modeled and retopologized Scrappy Sally and Garbage Leg in Blender</li>
+              <li>Rigged both in Mixamo and put them in the game in Unity</li>
+              <li>Designed several of the game’s other assets</li>
+            </ul>
+            <div class="why"><h3>Why the topology matters</h3><p>Both characters are rigged, so the mesh has to bend cleanly. Switch on the topology to see it.</p></div>
+            <p class="credit">Character concept art by Adam Słodczyk.</p>
+          </div>
+          <div id="model-title" aria-label="Interactive character models">
+            <div class="case-model-grid">
           <figure class="case-model" data-wire-src="../../models/scrappy-sally-wire.glb">
             <model-viewer src="../../models/scrappy-sally.glb" alt="Interactive 3D model of Scrappy Sally" camera-controls auto-rotate-delay="1500" rotation-per-second="20deg" touch-action="pan-y" interaction-prompt="none" loading="lazy" environment-image="neutral"></model-viewer>
             <figcaption><strong>Scrappy Sally</strong><button class="case-topology" type="button" aria-label="Show topology for Scrappy Sally" aria-pressed="false" hidden>Show topology</button></figcaption>
@@ -47,31 +99,30 @@
             <model-viewer src="../../models/garbage-leg.glb" alt="Interactive 3D model of Garbage Leg" camera-controls auto-rotate-delay="1500" rotation-per-second="20deg" touch-action="pan-y" interaction-prompt="none" loading="lazy" environment-image="neutral"></model-viewer>
             <figcaption><strong>Garbage Leg</strong><button class="case-topology" type="button" aria-label="Show topology for Garbage Leg" aria-pressed="false" hidden>Show topology</button></figcaption>
           </figure>
-        </div></div>
-      </section>
-
-      <div class="junked-split junked-split--audio">
-        <section class="case-block" aria-labelledby="soundtrack-title">
-        <h2 id="soundtrack-title">Junked soundtrack</h2>
-        <p>I made the music and organized a recording session with live instruments.</p>
-        <div class="case-audio case-soundtrack">
-          <audio controls preload="metadata" aria-label="Play the Junked soundtrack" src="../../audio/junked-soundtrack.mp3"></audio>
+        </div>
+            <div class="model-tools"><button class="case-topology" id="junked-spin" type="button" aria-controls="model-title" hidden>Pause auto-rotation</button><span>Drag to rotate, scroll to zoom.</span></div>
+          </div>
         </div>
       </section>
-        <section class="case-block" aria-labelledby="audio-title">
-        <h2 id="audio-title">Sound effects</h2>
-        <p>I made sound effects for the game and used FMOD to implement the UI sounds. For one of them, I recorded myself walking on a beach and implemented those footsteps in Unity.</p>
-        <div class="case-audio">
-          <figure><figcaption>Metal detector</figcaption><audio controls preload="none" aria-label="Metal detector" src="../../audio/sfx/junked-metal-detector.mp3"></audio></figure>
-          <figure><figcaption>Forest footsteps</figcaption><audio controls preload="none" aria-label="Forest footsteps" src="../../audio/sfx/junked-footsteps-leaves.mp3"></audio></figure>
+
+      <section class="area split" id="audio" aria-labelledby="audio-title">
+        <div>
+          <h2 id="audio-title">Music and sound</h2>
+          <ul class="did">
+            <li>Made the music and organized a recording session with live instruments</li>
+            <li>Created the sound effects and implemented the UI sounds with FMOD</li>
+            <li>Recorded my own footsteps on a beach and put them in the game</li>
+          </ul>
+          <div class="why"><h3>Why the detector sound matters</h3><p>The player finds things by following the signal, so the detector’s sound has to tell them they’re getting closer.</p></div>
+        </div>
+        <div class="tracks-list">
+          <figure><figcaption>Junked soundtrack, recorded live with friends</figcaption><audio controls preload="metadata" aria-label="Junked soundtrack, recorded live with friends" src="../../audio/junked-soundtrack.mp3"></audio></figure>
+          <figure><figcaption>Metal detector closing in</figcaption><audio controls preload="metadata" aria-label="Metal detector closing in" src="../../audio/sfx/junked-metal-detector.mp3"></audio></figure>
+          <figure><figcaption>Footsteps on the forest floor</figcaption><audio controls preload="metadata" aria-label="Footsteps on the forest floor" src="../../audio/sfx/junked-footsteps-leaves.mp3"></audio></figure>
         </div>
       </section>
-      </div>
 
-      <!-- Add verified process notes, outcomes and credits after the interview.
-           For an approved screenshot or GIF, add a .case-media figure with an img
-           and a figcaption. Prefer a controllable video for looping footage. -->
-      <p class="case-next"><a href="../przeprowadzka/">Next project: Przeprowadzka →</a></p>
+      <a class="next" href="../house-of-mirrors/"><img src="../../media/hom-hero.webp" alt="" loading="lazy"><span>Next project<strong>House of Mirrors</strong></span></a>
     </article>
   </main>
   <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>

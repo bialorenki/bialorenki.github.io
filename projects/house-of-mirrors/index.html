@@ -4,39 +4,106 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>House of Mirrors | Jarosław Domagała</title>
-  <meta name="description" content="A girl steps into a hall of mirrors and finds a space much larger than it should be. Looking and looking away are both part of how she gets through it.">
+  <meta name="description" content="A first-person horror game where the only way to survive is to cover your eyes.">
+  <meta property="og:title" content="House of Mirrors | Jarosław Domagała">
+  <meta property="og:description" content="A first-person horror game where the only way to survive is to cover your eyes.">
+  <meta property="og:image" content="https://bialorenki.github.io/media/hom-hero.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Young+Serif&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../portfolio.css?v=case-layout">
+  <link rel="stylesheet" href="../portfolio.css?v=expertise">
 </head>
 <body class="case-page">
   <main class="case-shell">
     <nav class="case-nav" aria-label="Portfolio navigation"><a href="../../#projects">← All projects</a><a href="../../">Jarosław Domagała</a></nav>
-    <article class="case-article" aria-labelledby="project-title">
-      <header>
-        <p class="case-meta">2026 · Four-person team · First-person horror</p>
-        <h1 id="project-title">House of Mirrors</h1>
-        <p class="case-deck">A girl steps into a hall of mirrors and finds a space much larger than it should be. Looking and looking away are both part of how she gets through it.</p>
-        <p class="case-role"><strong>My role:</strong> Concept, level design, Unreal Engine, music and voice direction</p>
-      </header>
-      <section class="case-block case-overview" aria-labelledby="maze-voice">
-        <h2 id="maze-voice">A voice in the maze</h2>
-        <figure class="case-media" id="media-title"><video controls playsinline preload="none" poster="../../media/hom-gameplay-poster.jpg" aria-label="House of Mirrors video"><source src="../../media/hom-gameplay.mp4" type="video/mp4"><a href="../../media/hom-gameplay.mp4">Open the video</a></video><figcaption>The fairground, the carousel and the hall of mirrors, with my music.</figcaption></figure>
-        <p>Inside the maze, the girl hears a voice through loudspeakers overhead. It belongs to the maze’s creator, who tells her to cover her eyes.</p>
-        <p>An apparition steps out of a mirror and can pull her in. If it does, the game is over. To get past it, she has to cover her eyes and walk by.</p>
-        <h2>What I worked on</h2>
-        <p>We made <em>House of Mirrors</em> as a four-person project for a level design class. I came up with the concept, designed and built the level in Unreal Engine using prefabs from Fab, and composed the score. I used AI assistance while working on the project.</p>
-        <p>My teammates wrote the voice-over lines. I shaped the vocal performances, directed the recording sessions, and processed the apparition’s voice in Ableton Live to make it sound unnerving.</p>
-      </section>
-      <div class="case-audio-split">
-        <section class="case-block" aria-labelledby="audio-title"><h2 id="audio-title">House of Mirrors soundtrack</h2><div class="case-audio"><audio controls preload="none" aria-label="House of Mirrors soundtrack" src="../../audio/17_XI_2026_HOM2-1.mp3"></audio></div></section>
-        <section class="case-block" aria-labelledby="sound-effects"><h2 id="sound-effects">Sound effects</h2><div class="case-audio"><figure><figcaption>Carousel</figcaption><audio controls preload="none" aria-label="Carousel" src="../../audio/sfx/hom-carousel.mp3"></audio></figure><figure><figcaption>Ghost lure</figcaption><audio controls preload="none" aria-label="Ghost lure" src="../../audio/sfx/hom-ghost-lure.mp3"></audio></figure></div></section>
+    <article aria-labelledby="project-title">
+      <img class="hero-shot" src="../../media/hom-hero.webp" alt="The House of Mirrors trailer glowing on a foggy fairground at night, next to a Ferris wheel" fetchpriority="high">
+      <div class="hero-info">
+        <header class="hero-plate">
+          <h1 id="project-title">House of Mirrors</h1>
+          <p>A first-person horror game where the only way to survive is to cover your eyes.</p>
+        </header>
+        <dl class="facts">
+        <dt>Year</dt><dd>2026</dd>
+        <dt>Team</dt><dd>Four people</dd>
+        <dt>Context</dt><dd>Level design class at CDV</dd>
+        <dt>Genre</dt><dd>First-person horror</dd>
+        <dt>Engine</dt><dd>Unreal Engine 5, FMOD</dd>
+        <dt>Tools</dt><dd>Ableton Live, AI assistance</dd>
+        </dl>
       </div>
-      <!-- Add verified process notes, outcomes and credits after the interview.
-           For an approved screenshot or GIF, add a .case-media figure with an img
-           and a figcaption. Prefer a controllable video for looping footage. -->
-      <p class="case-next"><a href="../junked/">Next project: Junked →</a></p>
+
+      <section class="glance" aria-labelledby="glance-title">
+        <h2 id="glance-title">What I did</h2>
+        <ul>
+          <li><a href="#concept"><strong>Concept</strong>A horror game built around giving up your sight.</a></li>
+          <li><a href="#level-design"><strong>Level design</strong>A fairground and a mirror maze with 21 ghosts.</a></li>
+          <li><a href="#audio"><strong>Music and voices</strong>Composed the score, directed the voice-overs and processed the ghost’s voice.</a></li>
+        </ul>
+      </section>
+
+      <section class="area split flip" aria-labelledby="play-title">
+        <div>
+          <h2 id="play-title">The game</h2>
+          <p>A girl tries the rides at an empty fairground, then steps into the hall of mirrors. The place is much larger than it should be, and some of her reflections want to pull her in.</p>
+          <p>One playthrough takes about 6 to 10 minutes.</p>
+        </div>
+        <figure class="shot"><video controls playsinline preload="none" poster="../../media/hom-gameplay-poster.jpg" aria-label="The fairground, the carousel and the hall of mirrors, with my music."><source src="../../media/hom-gameplay.mp4" type="video/mp4"><a href="../../media/hom-gameplay.mp4">Open the video</a></video><figcaption>The fairground, the carousel and the hall of mirrors, with my music.</figcaption></figure>
+      </section>
+
+      <section class="area split flip" id="concept" aria-labelledby="concept-title">
+        <div>
+          <h2 id="concept-title">Concept</h2>
+          <ul class="did">
+            <li>Came up with the game: a girl walks into a small fairground trailer and finds a mirror maze far too big to fit inside</li>
+            <li>Some reflections are hostile, and the only way past them is to cover your eyes and keep walking</li>
+          </ul>
+          <div class="why"><h3>Why cover your eyes</h3><p>There is no weapon and no flashlight. To survive, you have to give up your sight on purpose and trust what you hear. When the growl fades, it’s safe to look again.</p></div>
+        </div>
+        <figure class="shot"><img src="../../media/hom-cover-eyes.webp" alt="First-person view of two hands covering the player’s eyes in the mirror maze" width="1280" height="720" loading="lazy"><figcaption>The whole defense: your own hands.</figcaption></figure>
+      </section>
+
+      <section class="area" id="level-design" aria-labelledby="level-title">
+        <div class="split">
+          <div>
+            <h2 id="level-title">Level design</h2>
+            <ul class="did">
+              <li>Designed and built the level in Unreal Engine: an open fairground, a viewing platform and the maze</li>
+              <li>Laid out two routes through the maze, 11 dead ends and 21 ghosts</li>
+              <li>Used prefabs from Fab and AI assistance to get it built</li>
+            </ul>
+            <figure class="shot" style="margin-top:22px"><img src="../../media/hom-platform.webp" alt="A dark hall with loudspeakers and a row of reflections of the girl" width="1280" height="720" loading="lazy"><figcaption>Inside the trailer, before the maze.</figcaption></figure>
+          </div>
+          <figure class="shot"><img src="../../media/hom-maze-plan.webp" alt="Top-down plan of the maze with two dashed routes, numbered ghosts and light bulbs" width="1345" height="996" loading="lazy"><figcaption>Plan of the maze. Green is the shortest route (41 m), orange is the longer loop (61 m). Red and purple dots are ghosts, yellow circles are light bulbs.</figcaption></figure>
+        </div>
+        <dl class="decisions">
+          <div><dt>Why the trailer starts locked</dt><dd>You begin facing it, 16 meters away. If it were open, most players would walk straight in and miss the fairground. Trying any ride unlocks the door.</dd></div>
+          <div><dt>Why there’s a platform above the maze</dt><dd>You see the scale of the place from above and hear the rules in a safe spot, before the walls close in.</dd></div>
+          <div><dt>Why the ghosts get faster</dt><dd>The first ones give you 2.2 seconds to cover your eyes. The last one before the exit gives you 1.4.</dd></div>
+          <div><dt>Why you get one second chance</dt><dd>There are no checkpoints, so a single surprise shouldn’t end the run. You can fight off the first grab. The second one is final.</dd></div>
+        </dl>
+      </section>
+
+      <section class="area split" id="audio" aria-labelledby="audio-title">
+        <div>
+          <h2 id="audio-title">Music and voices</h2>
+          <ul class="did">
+            <li>Composed the score</li>
+            <li>Shaped the vocal performances and directed the recording sessions</li>
+            <li>Processed the apparition’s voice in Ableton Live to make it sound unnerving</li>
+          </ul>
+          <div class="why"><h3>Why the narrator’s voice moves</h3><p>At the fairground the maze’s creator speaks through loudspeakers on poles. In the maze there are none, and the voice comes from the darkness above your head. That tells you the normal world is gone.</p></div>
+          <p class="credit">My teammates wrote the voice-over lines.</p>
+        </div>
+        <div class="tracks-list">
+          <figure><figcaption>House of Mirrors soundtrack</figcaption><audio controls preload="metadata" aria-label="House of Mirrors soundtrack" src="../../audio/17_XI_2026_HOM2-1.mp3"></audio></figure>
+          <figure><figcaption>Ghost lure</figcaption><audio controls preload="metadata" aria-label="Ghost lure" src="../../audio/sfx/hom-ghost-lure.mp3"></audio></figure>
+          <figure><figcaption>Ghost attack</figcaption><audio controls preload="metadata" aria-label="Ghost attack" src="../../audio/sfx/hom-ghost-attack-01.mp3"></audio></figure>
+          <figure><figcaption>Carousel</figcaption><audio controls preload="metadata" aria-label="Carousel" src="../../audio/sfx/hom-carousel.mp3"></audio></figure>
+        </div>
+      </section>
+
+      <a class="next" href="../przeprowadzka/"><img src="../../media/przeprowadzka-hero.webp" alt="" loading="lazy"><span>Next project<strong>Przeprowadzka</strong></span></a>
     </article>
   </main>
 </body>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="projects/portfolio.css">
+  <link rel="stylesheet" href="projects/portfolio.css?v=expertise">
   <title>Jarosław Domagała, game producer</title>
   <meta name="description" content="CV of Jarosław Domagała – Game Producer with a background in audio, game design, 3D and product / UI-UX.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -225,10 +225,8 @@
       -webkit-backdrop-filter: blur(8px);
       backdrop-filter: blur(8px);
     }
-    .project-thumb { position:relative; }
     .project-thumb .project-preview { position:absolute; inset:0; display:block; }
     .project-thumb .project-preview img { width:100%; height:100%; object-fit:cover; }
-    #project-preview-toggle { margin:0 0 .45rem; }
     @media (prefers-reduced-motion: reduce) { .bg { display:none; } }
 
     .print-btn {
@@ -340,13 +338,64 @@
       <li><b>Portfolio</b> <a href="https://NICK.itch.io" target="_blank" rel="noopener">NICK.itch.io</a></li> -->
     </ul>
     <nav class="portfolio-nav no-print" aria-label="CV sections">
-      <a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#studio">Audio &amp; 3D</a>
+      <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#studio">Audio &amp; 3D</a>
     </nav>
   </header>
 
+  <!-- ============ OBSZARY EKSPERCKIE ============ -->
+  <section class="expertise" aria-labelledby="expertise-heading">
+    <h2 id="expertise-heading">What I’m good at</h2>
+    <ul>
+      <li><h3>Production</h3><p>Led a six-person team for a year on <a href="projects/junked/#production">Junked</a>. At MK Group I lead an app from idea to working product.</p></li>
+      <li><h3>Audio</h3><p>Music, sound effects and voice direction for <a href="projects/house-of-mirrors/#audio">House of Mirrors</a> and <a href="projects/junked/#audio">Junked</a>.</p></li>
+      <li><h3>Game and level design</h3><p>Concept and level for <a href="projects/house-of-mirrors/#level-design">House of Mirrors</a>. Co-designed <a href="projects/przeprowadzka/#design">a board game</a> that won 2nd place at CDV.</p></li>
+      <li><h3>3D</h3><p>Characters for <a href="projects/junked/#characters">Junked</a>, printed game pieces, sculpts and VFX. <span class="no-print"><a href="#modelsCard">Turn the models around</a>.</span></p></li>
+    </ul>
+  </section>
+
+  <!-- ============ PROJEKTY ============ -->
+  <section class="box projects" id="projects" aria-labelledby="projects-heading">
+    <div class="projects-head">
+      <h2 id="projects-heading">Projects</h2>
+      <button class="preview-toggle no-print" id="project-preview-toggle" type="button" hidden>Pause previews</button>
+    </div>
+    <div class="project-list">
+      <article class="project-card">
+        <a class="project-thumb" href="projects/junked/" tabindex="-1" aria-hidden="true"><picture class="project-preview"><source class="project-still" media="(prefers-reduced-motion: reduce)" srcset="media/junked-hero.webp"><img src="media/junked-preview.webp?v=3" alt="" decoding="async"></picture></a>
+        <div class="project-copy">
+          <h3><a href="projects/junked/">Junked</a></h3>
+          <p class="project-kicker">2025, first-person roguelite, team of six</p>
+          <p class="project-intro">Follow a metal detector through the forest, dig up junk and pay the rent before the day ends.</p>
+          <ul class="project-role" aria-label="My role"><li>Team lead</li><li>Audio</li><li>Game design</li><li>3D characters</li></ul>
+          <a class="project-more" href="projects/junked/" aria-label="See what I did on Junked">See what I did <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="project-card">
+        <a class="project-thumb" href="projects/house-of-mirrors/" tabindex="-1" aria-hidden="true"><picture class="project-preview"><source class="project-still" media="(prefers-reduced-motion: reduce)" srcset="media/hom-hero.webp"><img src="media/house-of-mirrors-preview.webp?v=3" alt="" decoding="async"></picture></a>
+        <div class="project-copy">
+          <h3><a href="projects/house-of-mirrors/">House of Mirrors</a></h3>
+          <p class="project-kicker">2026, first-person horror, team of four</p>
+          <p class="project-intro">A mirror maze where the only way to survive is to cover your eyes.</p>
+          <ul class="project-role" aria-label="My role"><li>Concept</li><li>Level design</li><li>Music</li><li>Voice direction</li></ul>
+          <a class="project-more" href="projects/house-of-mirrors/" aria-label="See what I did on House of Mirrors">See what I did <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="project-card project-card--wide">
+        <a class="project-thumb" href="projects/przeprowadzka/" tabindex="-1" aria-hidden="true"><img src="media/przeprowadzka-hero.webp" alt="" loading="lazy" decoding="async"></a>
+        <div class="project-copy">
+          <h3><a href="projects/przeprowadzka/">Przeprowadzka</a></h3>
+          <p class="project-kicker">2024, board game, team project</p>
+          <p class="project-intro">A board game about moving house, where bubble wrap is money and the first full board wins.</p>
+          <ul class="project-role" aria-label="My role"><li class=award>2nd place, CDV jury award</li><li>Piece design</li><li>3D printing</li><li>Print production</li><li>Game design</li></ul>
+          <a class="project-more" href="projects/przeprowadzka/" aria-label="See what I did on Przeprowadzka">See what I did <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <!-- ============ LEWA KOLUMNA: SKILLS + LANGUAGES + EDUCATION ============ -->
   <div class="left">
-    <section class="box">
+    <section class="box skills-box">
       <h2>Skills</h2>
 
       <div class="skill-group">
@@ -390,7 +439,7 @@
       </div>
     </section>
 
-    <section class="box">
+    <section class="box lang-box">
       <h2>Languages</h2>
       <ul class="lang">
         <li>Polish <em>native</em></li>
@@ -399,7 +448,7 @@
       </ul>
     </section>
 
-    <section class="box">
+    <section class="box edu-box">
       <h2>Education</h2>
       <article class="entry">
         <div class="entry-body">
@@ -456,40 +505,6 @@
         </div>
       </article>
     </section>
-
-    <section class="box projects" id="projects" aria-labelledby="projects-heading">
-      <h2 id="projects-heading">Projects</h2>
-      <button class="case-topology no-print" id="project-preview-toggle" type="button" hidden>Pause previews</button>
-      <div class="project-list">
-        <article class="project-card">
-          <a class="project-thumb" href="projects/junked/" tabindex="-1" aria-hidden="true"><picture class="project-preview"><source class="project-still" media="(prefers-reduced-motion: reduce)" srcset="media/junked-gameplay-poster.jpg"><img src="media/junked-preview.webp" alt="" loading="lazy" decoding="async"></picture></a>
-          <div class="project-copy">
-            <p class="project-kicker">2025 · Team project · First-person roguelite</p>
-            <h3>Junked</h3>
-            <p class="project-intro">A first-person roguelite where a metal detector turns a patch of forest into a hunt. Each item you dig up changes how you search for the next one.</p>
-            <a class="project-more" href="projects/junked/" aria-label="Read more about Junked">Read more <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-        <article class="project-card">
-          <a class="project-thumb" href="projects/przeprowadzka/" tabindex="-1" aria-hidden="true"><img src="media/przeprowadzka.png" alt="" loading="lazy" decoding="async"></a>
-          <div class="project-copy">
-            <p class="project-kicker">2024 · Team project · Board game</p>
-            <h3>Przeprowadzka</h3>
-            <p class="project-intro">A board game about moving house where bubble wrap is money and the first player to fill their board with furniture wins. The project took second place in CDV’s board game competition jury awards.</p>
-            <a class="project-more" href="projects/przeprowadzka/" aria-label="Read more about Przeprowadzka">Read more <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-        <article class="project-card">
-          <a class="project-thumb" href="projects/house-of-mirrors/" tabindex="-1" aria-hidden="true"><picture class="project-preview"><source class="project-still" media="(prefers-reduced-motion: reduce)" srcset="media/hom-gameplay-poster.jpg"><img src="media/house-of-mirrors-preview.webp" alt="" loading="lazy" decoding="async"></picture></a>
-          <div class="project-copy">
-            <p class="project-kicker">2026 · Four-person team · First-person horror</p>
-            <h3>House of Mirrors</h3>
-            <p class="project-intro">A girl steps into a hall of mirrors and finds a space much larger than it should be. Looking and looking away are both part of how she gets through it.</p>
-            <a class="project-more" href="projects/house-of-mirrors/" aria-label="Read more about House of Mirrors">Read more <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-      </div>
-    </section>
   </div>
 
   <!-- ============ ACTIVITIES ============ -->
@@ -501,7 +516,7 @@
            Pusta lista = karta się nie pokazuje. -->
       <div class="card half no-print" id="musicCard">
         <h3>Music</h3>
-        <p>My own music, produced in Ableton Live, including the <a href="projects/house-of-mirrors/#audio-title">House of Mirrors soundtrack</a>. The Junked soundtrack was recorded live with friends.</p>
+        <p>My own music, produced in Ableton Live, including the <a href="projects/house-of-mirrors/#audio">House of Mirrors soundtrack</a>. The Junked soundtrack was recorded live with friends.</p>
         <div class="player" data-tracks="MUSIC"></div>
       </div>
 
